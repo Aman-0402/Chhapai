@@ -1,0 +1,66 @@
+# Chhapai: agent rules, map and progress
+
+Read this first, then open only the files your task touches.
+
+## Rules
+
+1. **Commit and push to `origin/main` after every change**, without waiting to be asked.
+2. **No co-author.** No `Co-Authored-By` line or any other co-author or tool attribution in commits.
+3. Add an entry to "Progress" below with every change, and keep "Still to do" current.
+4. Keep `noindex`. No real business's name, prices or photos, no invented reviews or ratings. No online payment.
+5. This repository is public: no lead data, no secrets.
+6. Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
+7. Content width is at most 1550px (`wrap` in `src/index.css`).
+
+## Goal
+
+A frontend-only sample website for digital print shops (pamphlets, brochures, stickers, visiting cards, posters, banners,
+stationery), shown to owners in Bokaro Steel City to sell them a website. English. No backend.
+
+- Live: https://aman-0402.github.io/Chhapai/
+- Code: https://github.com/Aman-0402/Chhapai
+- Stack: React 19, TypeScript, Vite 8, Tailwind CSS 4, lucide-react, Lenis (smooth scroll).
+- Prices are guide prices (invented for the demo). The shop confirms the real price. No payment online.
+
+## Pages
+
+Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.ts`).
+
+| URL | Page | Holds |
+|---|---|---|
+| `/` | Home | Hero with drifting colour dots, photo strip, what we print, counted numbers, live price builder with a growing paper pile, word band, steps, closing band |
+| `/products/` | Main | A card per product with size, paper, quantity, sides and design help, plus the job list that sends on WhatsApp |
+| `/about/` | About | Story, photo, FAQ |
+| `/gallery/` | Gallery | Photo grid with lightbox |
+| `/contact/` | Contact | Hours, address, map link, WhatsApp |
+
+Home hands a quote to the products page with `products/?add=id|size|paper|both|qty|design` (read by `jobFromParam`).
+
+## File map
+
+| File | What it holds |
+|---|---|
+| `src/site.ts` | Name, phone, address, hours, products with sizes, papers and unit prices, design fee, minimum job. Start here for a client. |
+| `src/logic.js` | Quantity discount, quote, job list, WhatsApp message, address parsing. Tested in `test/`. |
+| `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
+| `src/extras.tsx` | `JobForm` (options and live price), `QuoteBuilder` (Home), stats and marquee words |
+| `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
+| `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
+| `src/index.css` | Theme colours (ink, magenta, cyan, sun), fonts, halftone tiles, paper pile |
+| `public/photos/`, `PHOTOS.md` | hero, s1 to s8 (webp) and their sources |
+
+## Commands
+
+`npm run dev` (port 5189), `npm test`, `npm run check`, `npm run build`.
+
+If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run rerun <run id>`.
+
+## Progress
+
+- Built from the Rangrez demo's structure: five pages, price builder, job list to WhatsApp, flair effects, CC0 press photos.
+
+## Still to do
+
+- Real business name, phone number, address, prices and paper list from the client (`src/site.ts`).
+- The owner's own photos in place of the stock ones.
+- Accessibility audit, speed budget and uptime monitoring have not been done.

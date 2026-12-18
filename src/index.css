@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "./fx.css";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/dm-sans";
+
+@theme {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --color-page: oklch(98.5% 0.006 260);
+  --color-ink: oklch(22% 0.045 275);
+  --color-muted: oklch(46% 0.03 275);
+  --color-line: oklch(89% 0.012 270);
+  --color-magenta: oklch(55% 0.25 355);
+  --color-cyan: oklch(70% 0.14 225);
+  --color-sun: oklch(88% 0.17 95);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+body { background: var(--color-page); color: var(--color-ink); }
+
+@utility wrap { @apply mx-auto w-full max-w-[1550px] px-4 sm:px-6 lg:px-10 xl:px-14; }
+@utility label { @apply grid gap-1 text-sm font-bold; }
+@utility field { @apply min-h-11 w-full min-w-0 rounded-lg border border-line bg-white px-3 text-base font-normal text-ink; }
+@utility title { @apply font-display text-4xl font-bold md:text-5xl; }
+
+/* Colour halftone dots over two colours, in place of product photos. */
+.sheet { background-color: var(--a); background-image: radial-gradient(circle, var(--b) 28%, transparent 31%), radial-gradient(circle, color-mix(in oklab, var(--b) 60%, var(--a)) 20%, transparent 23%);
+  background-size: 1.6rem 1.6rem, 1.6rem 1.6rem; background-position: 0 0, 0.8rem 0.8rem; animation: halftone 12s linear infinite; }
+@keyframes halftone { to { background-position: 3.2rem 0, 4rem 0.8rem; } }
+article:hover .sheet, li:hover > a > .sheet { animation-duration: 3s; }
+
+/* Four ink drops: cyan, magenta, yellow, black. */
+.cmyk { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 1.4rem; height: 1.4rem; }
+.cmyk i { border-radius: 50%; }
+.cmyk i:nth-child(1) { background: var(--color-cyan); }
+.cmyk i:nth-child(2) { background: var(--color-magenta); }
+.cmyk i:nth-child(3) { background: var(--color-sun); }
+.cmyk i:nth-child(4) { background: var(--color-ink); }
+
+/* Big blurred colour dots drifting over the Home hero. */
+.dot { position: absolute; border-radius: 50%; mix-blend-mode: screen; opacity: 0.55; filter: blur(2px); animation: drift 9s ease-in-out infinite alternate; pointer-events: none; }
+.dot-c { width: 14rem; height: 14rem; background: var(--color-cyan); right: 8%; top: 12%; }
+.dot-m { width: 11rem; height: 11rem; background: var(--color-magenta); right: 22%; bottom: 10%; animation-delay: -3s; }
+.dot-y { width: 8rem; height: 8rem; background: var(--color-sun); right: 3%; bottom: 22%; animation-delay: -6s; }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-2.5rem, 1.5rem) scale(1.15); } }
+@media (max-width: 47.99rem) { .dot { opacity: 0.3; } .dot-c { width: 8rem; height: 8rem; } .dot-m { width: 6rem; height: 6rem; } .dot-y { display: none; } }
+
+/* A pile of paper that grows with the quantity. */
+.stack { position: relative; width: min(100%, 16rem); aspect-ratio: 1; }
+.stack i { position: absolute; left: 10%; right: 10%; bottom: calc(8% + var(--i) * 7%); height: 22%; border-radius: 0.35rem; border: 2px solid var(--color-ink);
+  transform: skewX(-18deg) rotate(calc(var(--i) * 1.5deg - 3deg)); box-shadow: 0 6px 0 -2px rgb(0 0 0 / 0.12); animation: stack-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes stack-in { from { opacity: 0; translate: 0 -1.5rem; } }
+
+@layer components {
+  .btn { display: inline-flex; min-height: 2.75rem; cursor: pointer; align-items: center; justify-content: center; gap: 0.5rem;
+    border-radius: 0.25rem; border: 1.5px solid var(--color-magenta); padding: 0 1.2rem; color: var(--color-magenta); font-weight: 700; transition: transform 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-solid { background: var(--color-magenta); color: white; }
+}
+
+:focus-visible { outline: 3px solid var(--color-magenta); outline-offset: 2px; }
+
+:root { --accent: var(--color-magenta); --on-accent: #fff; --surface: #fff; }
+section[id] { scroll-margin-top: 4.5rem; }
+
+.navlink { position: relative; padding: 0.25rem 0; }
+.navlink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; scale: 0 1; transition: scale 0.25s ease; }
+.navlink:hover::after, .navlink[aria-current="page"]::after { scale: 1 1; }
+
+/* tap-size: links in the header, footer and text need a finger-sized target on phones. */
+@media (max-width: 47.99rem) {
+  header > div > a:first-child, header nav a, footer nav a, main a.underline { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  header nav[aria-label="Pages (phone)"] { padding-bottom: 0; gap: 1.25rem; }
+  footer nav { row-gap: 0; }
+}
+
+/* The phone page-link row scrolls sideways; fade its right edge so that is obvious. */
+@media (max-width: 47.99rem) {
+  header nav[aria-label="Pages (phone)"] { mask-image: linear-gradient(90deg, #000 90%, transparent); scrollbar-width: none; }
+}
