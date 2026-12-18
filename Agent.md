@@ -58,6 +58,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-18: added README.md (what the site is, live link, pages).
 - Built from the Rangrez demo's structure: five pages, price builder, job list to WhatsApp, flair effects, CC0 press photos.
 - Added a 3D hero on Home (`src/Hero3D.tsx`, three.js in its own lazy chunk): four ink-coloured sheets that fan out and a paper roll, leaning towards the pointer. Loads only on screens 760px and wider with WebGL2 and no reduced-motion setting (`src/wants3d.ts`); others keep the drifting colour dots.
 
