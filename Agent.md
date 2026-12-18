@@ -19,7 +19,7 @@ stationery), shown to owners in Bokaro Steel City to sell them a website. Englis
 
 - Live: https://aman-0402.github.io/Chhapai/
 - Code: https://github.com/Aman-0402/Chhapai
-- Stack: React 19, TypeScript, Vite 8, Tailwind CSS 4, lucide-react, Lenis (smooth scroll).
+- Stack: React 19, TypeScript, Vite 8, Tailwind CSS 4, lucide-react, Lenis (smooth scroll), three.js (hero only).
 - Prices are guide prices (invented for the demo). The shop confirms the real price. No payment online.
 
 ## Pages
@@ -28,7 +28,7 @@ Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.
 
 | URL | Page | Holds |
 |---|---|---|
-| `/` | Home | Hero with drifting colour dots, photo strip, what we print, counted numbers, live price builder with a growing paper pile, word band, steps, closing band |
+| `/` | Home | Hero with 3D sheets and roll (drifting colour dots without 3D), photo strip, what we print, counted numbers, live price builder with a growing paper pile, word band, steps, closing band |
 | `/products/` | Main | A card per product with size, paper, quantity, sides and design help, plus the job list that sends on WhatsApp |
 | `/about/` | About | Story, photo, FAQ |
 | `/gallery/` | Gallery | Photo grid with lightbox |
@@ -44,6 +44,7 @@ Home hands a quote to the products page with `products/?add=id|size|paper|both|q
 | `src/logic.js` | Quantity discount, quote, job list, WhatsApp message, address parsing. Tested in `test/`. |
 | `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
 | `src/extras.tsx` | `JobForm` (options and live price), `QuoteBuilder` (Home), stats and marquee words |
+| `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D hero and the check for who gets it |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
 | `src/index.css` | Theme colours (ink, magenta, cyan, sun), fonts, halftone tiles, paper pile |
@@ -58,6 +59,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 ## Progress
 
 - Built from the Rangrez demo's structure: five pages, price builder, job list to WhatsApp, flair effects, CC0 press photos.
+- Added a 3D hero on Home (`src/Hero3D.tsx`, three.js in its own lazy chunk): four ink-coloured sheets that fan out and a paper roll, leaning towards the pointer. Loads only on screens 760px and wider with WebGL2 and no reduced-motion setting (`src/wants3d.ts`); others keep the drifting colour dots.
 
 ## Still to do
 

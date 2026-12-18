@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { lazy, Suspense, useState, type CSSProperties, type FormEvent } from "react";
 import { MapPin, MessageCircle, Phone, Printer, X } from "lucide-react";
 import { addJob, jobFromParam, jobMessage, jobsTotal, removeJob, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
@@ -7,6 +7,9 @@ import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { JobForm, QuoteBuilder, rupees, STATS, WORDS, type Job, type Product } from "./extras";
+
+import { wants3D } from "./wants3d";
+const Hero3D = lazy(() => import("./Hero3D"));
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a print job.`);
@@ -37,6 +40,7 @@ function Card({ product, onAdd }: { product: Product; onAdd: (job: Job) => void 
 export default function App() {
   useFx();
   useFlair();
+  const [show3D] = useState(() => page === "home" && wants3D());
   const [jobs, setJobs] = useState<Job[]>(startJobs);
   const count = jobs.length;
 
@@ -77,7 +81,7 @@ export default function App() {
           <>
             <section className="hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white [--shade:linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]">
               <img src={photo("hero")} alt="" fetchPriority="high" onError={(e) => e.currentTarget.remove()} />
-              <span className="dot dot-c" aria-hidden /><span className="dot dot-m" aria-hidden /><span className="dot dot-y" aria-hidden />
+              {show3D ? <Suspense fallback={null}><Hero3D /></Suspense> : <><span className="dot dot-c" aria-hidden /><span className="dot dot-m" aria-hidden /><span className="dot dot-y" aria-hidden /></>}
               <div className="wrap relative">
                 <p className="font-bold uppercase tracking-[0.25em] text-sun">{PLACE.tagline}</p>
                 <h1 className="mt-4 max-w-4xl font-display text-5xl font-bold leading-tight md:text-7xl"><Words text="Print it. Fold it." /> <em className="text-sun"><Words text="Stick it." from={4} /></em></h1>
