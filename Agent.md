@@ -61,6 +61,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - Built from the Rangrez demo's structure: five pages, price builder, job list to WhatsApp, flair effects, CC0 press photos.
 - Added a 3D hero on Home (`src/Hero3D.tsx`, three.js in its own lazy chunk): four ink-coloured sheets that fan out and a paper roll, leaning towards the pointer. Loads only on screens 760px and wider with WebGL2 and no reduced-motion setting (`src/wants3d.ts`); others keep the drifting colour dots.
 
+- Design polish from the design-taste checklist: balanced headings, no scale-from-zero animations, no repeating stripe gradients, a quicker ease-out on scroll reveals, pressed and invalid-field states, and the counted numbers redone as a left-aligned strip in the text colour (they were accent-coloured and unreadable on pale pages for the yellow and lime themes).
+
 ## Still to do
 
 - Real business name, phone number, address, prices and paper list from the client (`src/site.ts`).
