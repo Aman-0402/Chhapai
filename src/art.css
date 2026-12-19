@@ -1,0 +1,45 @@
+/* Drawn product pictures: faint halftone behind, prints with a soft shadow, parts shift on hover. */
+.art { position: relative; overflow: hidden; aspect-ratio: 320 / 170; background-image: radial-gradient(circle, rgb(26 26 46 / 0.09) 22%, transparent 25%); background-size: 14px 14px; font-family: var(--font-display); }
+.art svg { display: block; width: 100%; height: 100%; }
+.art-move { filter: drop-shadow(0 5px 6px rgb(26 26 46 / 0.28)); transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
+:is(li, article):hover .a1 { transform: translate(-7px, -3px); }
+:is(li, article):hover .a2 { transform: translate(7px, 3px); }
+:is(li, article):hover .a3 { transform: translate(0, -6px); }
+
+/* The proof sheet beside the price builder. */
+.proof { position: relative; width: min(100%, 30rem); justify-self: center; border-radius: 0.5rem; background: #fff; padding: 1.25rem; box-shadow: 0 24px 40px -24px rgb(26 26 46 / 0.55), 0 0 0 1px rgb(26 26 46 / 0.08); }
+.proof > i { position: absolute; width: 0.8rem; height: 0.8rem; border: 0 solid rgb(26 26 46 / 0.55); }
+.proof > i:nth-of-type(1) { top: 0.35rem; left: 0.35rem; border-width: 1px 0 0 1px; }
+.proof > i:nth-of-type(2) { top: 0.35rem; right: 0.35rem; border-width: 1px 1px 0 0; }
+.proof > i:nth-of-type(3) { bottom: 0.35rem; left: 0.35rem; border-width: 0 0 1px 1px; }
+.proof > i:nth-of-type(4) { bottom: 0.35rem; right: 0.35rem; border-width: 0 1px 1px 0; }
+.proof .art { border-radius: 0.25rem; }
+.proof-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; }
+.proof-row p { line-height: 1.4; }
+.proof-row .stack { width: 6.5rem; flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .proof .art svg { animation: proof-in 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
+}
+@keyframes proof-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
+
+/* Step cards: an icon, and a line joining one step to the next on wide screens. */
+.steps .step-icon { float: right; color: var(--accent); }
+@media (min-width: 48rem) {
+  .steps li { position: relative; }
+  .steps li + li::before { content: ""; position: absolute; top: 2.6rem; right: 100%; width: 1rem; border-top: 3px dashed var(--accent); }
+}
+
+/* One ink colour for each counted number. */
+.statrow > div:nth-child(1) dd::before { background: #00a8e8; }
+.statrow > div:nth-child(2) dd::before { background: #e6007e; }
+.statrow > div:nth-child(3) dd::before { background: #ffd400; }
+.statrow > div:nth-child(4) dd::before { background: #1a1a2e; }
+
+/* Phones: the six products as short rows, picture beside the words. */
+@media (max-width: 39.99rem) {
+  .print-list a { display: grid; grid-template-columns: 8rem 1fr; }
+  .print-list .art { aspect-ratio: auto; height: 100%; min-height: 6.5rem; }
+  .print-list .art svg { position: absolute; inset: 0; }
+  .print-list a > div:last-child { padding: 0.75rem; }
+  .proof-row .stack { width: 4.5rem; }
+}

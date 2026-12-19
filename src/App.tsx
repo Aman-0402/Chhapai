@@ -9,13 +9,13 @@ import { Marquee, Stats, useFlair } from "./flair";
 import { JobForm, QuoteBuilder, rupees, STATS, WORDS, type Job, type Product } from "./extras";
 
 import { PrintTable } from "./PrintTable";
+import { ProductArt } from "./ProductArt";
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a print job.`);
 const NAV = [["Home", ""], ["Products", "products/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
 const current = { home: "", main: "products/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
 const extras = { minJob: PLACE.minJob, designFee: PLACE.designFee };
-const tile = ([a, b]: string[]) => ({ "--a": a, "--b": b }) as CSSProperties;
 const startJobs = (): Job[] => {
   const j = jobFromParam(PLACE.products, new URLSearchParams(location.search).get("add"), extras);
   return j ? [j] : [];
@@ -24,7 +24,7 @@ const startJobs = (): Job[] => {
 function Card({ product, onAdd }: { product: Product; onAdd: (job: Job) => void }) {
   return (
     <article id={product.id} data-reveal data-tilt className="scroll-mt-24 overflow-hidden rounded-lg border border-line bg-white">
-      <div className="sheet relative aspect-[16/7]" style={tile(product.colors)} aria-hidden />
+      <ProductArt product={product} />
       <div className="grid gap-3 p-4 sm:p-5">
         <div>
           <h2 className="font-display text-2xl font-bold leading-tight">{product.name}</h2>
@@ -104,11 +104,11 @@ export default function App() {
 
             <section className="wrap py-14">
               <h2 className="title" data-reveal>What we print</h2>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="print-list mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {PLACE.products.map((p) => (
                   <li key={p.id} data-reveal data-tilt className="overflow-hidden rounded-lg border border-line bg-white">
                     <a href={href(`products/#${p.id}`)} className="block">
-                      <div className="sheet relative aspect-[16/8]" style={tile(p.colors)} aria-hidden />
+                      <ProductArt product={p} />
                       <div className="p-4">
                         <p className="font-display text-xl font-bold">{p.name}</p>
                         <p className="text-muted">{p.text}</p>

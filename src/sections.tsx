@@ -1,8 +1,10 @@
-import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, X, Eye, PackageCheck, Send } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { photo } from "./fx";
 
 /** Three numbered steps joined by a line that fills as the section scrolls into view. */
+const ICONS = [<Send size={28} aria-hidden />, <Eye size={28} aria-hidden />, <PackageCheck size={28} aria-hidden />];
+
 export function Steps({ title, steps }: { title: string; steps: [string, string][] }) {
   return (
     <section className="wrap py-14">
@@ -11,6 +13,7 @@ export function Steps({ title, steps }: { title: string; steps: [string, string]
         {steps.map(([head, text], i) => (
           <li key={head} data-reveal>
             <span className="step-no">{i + 1}</span>
+            {i < ICONS.length && <span className="step-icon">{ICONS[i]}</span>}
             <h3>{head}</h3>
             <p>{text}</p>
           </li>

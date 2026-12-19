@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ProductArt } from "./ProductArt";
 import { PLACE } from "./site";
 import { href } from "./nav";
 import { QTYS, quote } from "./logic.js";
@@ -18,7 +19,7 @@ export const STATS = [
 export const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 
 /** The options for one product with a live price. `action` draws the button that uses the finished job. */
-export function JobForm({ product, action, onLevel }: { product: Product; action: (job: Job) => ReactNode; onLevel?: (level: number) => void }) {
+export function JobForm({ product, action, onLevel, onJob }: { product: Product; action: (job: Job) => ReactNode; onLevel?: (level: number) => void; onJob?: (job: Job) => void }) {
   const [size, setSize] = useState(product.sizes[0].name);
   const [paper, setPaper] = useState(product.papers[0].name);
   const [both, setBoth] = useState(false);
@@ -28,6 +29,8 @@ export function JobForm({ product, action, onLevel }: { product: Product; action
   const q = quote(product, size, paper, both, qty, { minJob: PLACE.minJob, designFee: PLACE.designFee, design });
   const job: Job = { id: product.id, name: product.name, size, paper, both, qty, design, price: q.total };
   const uid = product.id;
+  // Tell the parent what is chosen, so it can show it (Home draws a proof of the job).
+  useEffect(() => onJob?.(job), [size, paper, both, qty, design]);
 
   return (
     <div className="grid gap-3">
@@ -71,6 +74,7 @@ export function QuoteBuilder() {
   const [id, setId] = useState(PLACE.products[0].id);
   const product = PLACE.products.find((p) => p.id === id)!;
   const [level, setLevel] = useState(1);
+  const [job, setJob] = useState<Job>();
   return (
     <section className="wrap py-14">
       <div className="lab" data-reveal>
@@ -82,13 +86,23 @@ export function QuoteBuilder() {
           <JobForm
             key={id}
             onLevel={setLevel}
+            onJob={setJob}
             product={product}
             action={(job) => (
               <a className="btn btn-solid" href={href(`products/?add=${encodeURIComponent([job.id, job.size, job.paper, job.both ? 1 : 0, job.qty, job.design ? 1 : 0].join("|"))}#jobs`)}>Add this to my job list</a>
             )}
           />
-          <div className="grid place-items-center">
-            <Stack level={level + 2} colors={product.colors} />
+          <div className="proof">
+            <i /><i /><i /><i />
+            <ProductArt key={id} product={product} />
+            <div className="proof-row">
+              <p>
+                <span className="text-sm font-bold uppercase tracking-widest text-muted">Your job</span><br />
+                <strong className="font-display text-xl">{job?.qty.toLocaleString("en-IN")} × {product.name}</strong><br />
+                <span className="text-muted">{job?.size}, {job?.paper}, {job?.both ? "both sides" : "one side"}{job?.design ? ", with design" : ""}</span>
+              </p>
+              <Stack level={level} colors={product.colors} />
+            </div>
           </div>
         </div>
       </div>
