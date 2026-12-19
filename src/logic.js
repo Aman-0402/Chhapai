@@ -48,3 +48,18 @@ export function jobFromParam(products, param, extras) {
   const q = quote(product, size, paper, both === "1", n, { ...extras, design: d });
   return { id, name: product.name, size, paper, both: both === "1", qty: n, design: d, price: q.total };
 }
+
+/** Day (0 is Sunday) and hour in India, wherever the visitor is. India is UTC+5:30 all year. */
+export function indiaNow(date = new Date()) {
+  const t = new Date(date.getTime() + 330 * 60000);
+  return { day: t.getUTCDay(), hour: t.getUTCHours() + t.getUTCMinutes() / 60 };
+}
+
+export const isOpen = (hours, date) => {
+  const { day, hour } = indiaNow(date);
+  return hours.days.includes(day) && hour >= hours.open && hour < hours.close;
+};
+
+/** The message the contact page sends, built from whatever has been filled in. */
+export const askMessage = (place, { topic, product, name, note }) =>
+  [`Hello ${place}, ${topic}.`, product && `Product: ${product}`, note?.trim(), name?.trim() && `From: ${name.trim()}`].filter(Boolean).join("\n");

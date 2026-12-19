@@ -46,6 +46,7 @@ Home hands a quote to the products page with `products/?add=id|size|paper|both|q
 | `src/Products.tsx`, `src/products.css` | Products page: jump chips, product cards, job list |
 | `src/About.tsx`, `src/about.css` | About page: story, stages, papers, file checklist |
 | `src/GalleryPage.tsx`, `src/gallery.css` | Gallery: filters, tiles, viewer |
+| `src/Contact.tsx`, `src/contact.css` | Contact page: cards, message builder, map, hours |
 | `src/extras.tsx` | `JobForm` (options and live price), `QuoteBuilder` (Home), stats and marquee words |
 | `src/PrintTable.tsx`, `src/print.css` | The hero picture: sample prints in CSS, linking to products |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
@@ -62,6 +63,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Contact page (`src/Contact.tsx`, `src/contact.css`). Three cards (WhatsApp, visit, hours with an "Open now / Closed now" line worked out in India time), a message builder (topic, product, name, details) with a drawn phone showing the message before it opens in WhatsApp, a drawn map (labelled not to scale) with directions and copy address, and the week's hours with today marked. Hours for the open line are `PLACE.hours` in `src/site.ts`; keep it in step with `hoursText`. Logic in `logic.js`, tested in `test/contact.test.mjs`.
 - 2026-12-19: Products page reworked so it is easier to follow (owner found the lit chip confusing: with three cards side by side it could only light one). Now three numbered steps: 1 pick a product (six picture tiles with from-price, the chosen one framed and ticked, a count when it is in the list; arrow keys work), 2 set it up (only that product, large), 3 send your list (beside it on wide screens). Each product keeps its choices while you look at another. `products/#cards` links open that product. On phones a tap on a tile scrolls to its options. The jump chips and folded cards are gone.
 - 2026-12-19: Welcome screen is now a rendered film (owner found the CSS press fake). A 3D four-colour press (steel and inked cylinders, gears, feeder and delivery stacks) prints the shop poster, which then comes forward. 5 s, `public/intro/press-wide.mp4` (1.3 MB) and `press-tall.mp4` (0.8 MB), source in `film/`. `public/intro.js` loads the film only when it will play, skips it if it has not started in 3 s or autoplay is refused, and keeps once per visit, reduced motion off, Skip and Escape. The earlier CSS press is gone.
 - 2026-12-19: Welcome screen rebuilt as a 5-second "press run" (`src/intro.css`, markup in the five HTML files, timings in `public/intro.js`). A sheet travels on a tilted press under four turning ink rollers (C, M, Y, K) and each layer of a poster appears as it passes; the finished poster flies up with a shine and a burst of ink dots, then the screen folds open like a brochure onto the page. CSS only. Same rules as before: once per visit, off with reduced motion, Skip and Escape end it.

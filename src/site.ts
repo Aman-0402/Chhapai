@@ -7,6 +7,8 @@ export const PLACE = {
   address: "Sector 4, Bokaro Steel City, Jharkhand 827004",
   mapQuery: "Sector 4, Bokaro Steel City",
   hoursText: "Mon to Sat, 10 am to 8 pm",
+  // The same hours for the "open now" line, in India time. days: 0 is Sunday. Keep in step with hoursText.
+  hours: { days: [1, 2, 3, 4, 5, 6], open: 10, close: 20 },
   // Guide prices in rupees per piece for one side on the first paper, at small quantities.
   // The quantity discount, paper and both-sides multipliers are in logic.js. The shop confirms the final price.
   designFee: 300,

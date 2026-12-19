@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
-import { Check, MapPin, MessageCircle, Phone, Printer } from "lucide-react";
+import { Check, MessageCircle, Phone, Printer } from "lucide-react";
 import { jobFromParam, jobMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, PhotoStrip, useFx, Words } from "./fx";
@@ -9,6 +9,7 @@ import { Marquee, Stats, useFlair } from "./flair";
 import { QuoteBuilder, rupees, STATS, WORDS, type Job } from "./extras";
 
 import { GalleryPage } from "./GalleryPage";
+import { ContactMain } from "./Contact";
 import { AboutStory } from "./About";
 import { ProductsPage } from "./Products";
 import { PrintTable } from "./PrintTable";
@@ -142,22 +143,7 @@ export default function App() {
         {page === "contact" && (
           <>
             <Head title="Contact" text="Visit the shop or send your file on WhatsApp." image="s2" />
-            <section className="wrap grid gap-8 py-14 md:grid-cols-3">
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Hours</h2>
-                <p className="mt-2 text-lg">{PLACE.hoursText}</p>
-              </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Shop</h2>
-                <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
-                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
-              </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Send your file</h2>
-                <p className="mt-2 text-lg text-muted">Designs, sizes, paper choices or a rush job.</p>
-                <a className="btn btn-solid mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
-              </div>
-            </section>
+            <ContactMain directions={directions} hello={hello} />
             <Band image="hero" title="Need it printed this week?"><a href={href("products/")}>See what we print</a></Band>
           </>
         )}

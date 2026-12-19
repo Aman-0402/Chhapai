@@ -1,0 +1,44 @@
+/* Contact page. */
+.way { display: grid; justify-items: start; align-content: start; gap: 0.35rem; border: 1px solid var(--color-line); border-radius: 1rem; background: #fff; padding: 1.5rem; transition: translate 0.25s, box-shadow 0.25s; }
+.way strong { font-family: var(--font-display); font-size: 1.4rem; }
+.way > span:last-child { color: var(--color-muted); }
+a.way:hover { translate: 0 -4px; box-shadow: 0 18px 34px -22px rgb(26 26 46 / 0.6); }
+.way-icon { position: relative; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--color-magenta); color: #fff; }
+.way-wa { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
+.way-wa > span:last-child { color: rgb(255 255 255 / 0.85); }
+.way-wa .way-icon { background: #25d366; color: #0b2e18; }
+.now::before { content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.5rem; border-radius: 50%; background: #b3261e; }
+.now.is-open::before { background: #1a8f46; }
+
+.ask { display: grid; gap: 1rem; align-content: start; }
+textarea.field { width: 100%; resize: vertical; }
+
+/* A drawn phone showing the message as it will read. */
+.phone { display: flex; width: min(100%, 24rem); min-height: 26rem; flex-direction: column; justify-self: center; align-self: center; overflow: hidden; border: 0.6rem solid var(--color-ink); border-radius: 2.2rem; background: #ece5dd radial-gradient(rgb(26 26 46 / 0.07) 20%, transparent 24%) 0 0 / 1rem 1rem; box-shadow: 0 30px 50px -28px rgb(26 26 46 / 0.6); }
+.phone-top { display: flex; align-items: center; gap: 0.6rem; background: #0b5e53; padding: 0.9rem 1rem; color: #fff; }
+.phone-chat { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: 0.75rem; padding: 1rem; }
+.bubble { max-width: 90%; align-self: flex-end; border-radius: 0.9rem 0.9rem 0.2rem 0.9rem; background: #d9fdd3; padding: 0.7rem 0.9rem; color: #14281b; white-space: pre-line; overflow-wrap: anywhere; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); }
+.hint { display: flex; gap: 0.5rem; border-radius: 0.6rem; background: #fff; padding: 0.55rem 0.7rem; font-size: 0.85rem; color: var(--color-muted); }
+.hint svg { flex: none; margin-top: 0.15rem; }
+
+/* The drawn map: the route draws itself and the pin drops when it comes into view. */
+.map { position: relative; display: block; overflow: hidden; border: 1px solid var(--color-line); border-radius: 1rem; }
+.map svg { display: block; width: 100%; height: auto; transition: scale 0.6s ease; }
+.map:hover svg { scale: 1.04; }
+.map-tag { position: absolute; left: 0.75rem; bottom: 0.75rem; border-radius: 99px; background: var(--color-ink); padding: 0.25rem 0.8rem; font-size: 0.8rem; font-weight: 700; color: #fff; }
+
+.week { margin-top: 1.5rem; border-top: 1px solid var(--color-line); }
+.week li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--color-line); padding: 0.45rem 0.6rem; }
+.week li[aria-current] { background: var(--color-ink); color: #fff; font-weight: 700; border-radius: 0.4rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bubble { animation: pop 0.35s cubic-bezier(0.23, 1, 0.32, 1); }
+  .way-wa .way-icon::after { content: ""; position: absolute; inset: 0; border: 2px solid #25d366; border-radius: 50%; animation: ring 1.8s ease-out infinite; }
+  .map-route { stroke-dasharray: 700; }
+  .map.in .map-route { animation: draw 1.4s ease-out 0.3s backwards; }
+  .map.in .map-pin { animation: drop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s backwards; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(0.6rem) scale(0.95); } }
+@keyframes ring { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes draw { from { stroke-dashoffset: 700; } }
+@keyframes drop { from { opacity: 0; translate: 0 -5rem; } }
