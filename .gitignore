@@ -3,3 +3,11 @@ dist/
 .env
 .env.*
 .playwright-cli/
+
+# welcome film render scratch
+film/node_modules
+film/fw
+film/ft
+film/prof
+film/font.woff2
+film/package*.json

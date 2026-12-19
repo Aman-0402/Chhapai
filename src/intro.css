@@ -1,76 +1,12 @@
-/* Welcome screen, 5 seconds: a press run. A sheet travels under four ink rollers and picks up one colour from each,
-   the finished poster flies up to the camera, then the screen folds open like a brochure onto the site.
-   Pure CSS. public/intro.js decides whether it plays and when it ends (keep its two times in step with these). */
-.intro { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-columns: 100%; place-content: center; justify-items: center; overflow: hidden; color: #fff; perspective: 1400px; }
+/* Welcome screen: a 5 second film of a four-colour press printing the shop's poster (rendered from a 3D scene,
+   files in public/intro). public/intro.js decides whether it plays, picks wide or tall, and ends it. */
+.intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #14172c; color: #fff; --at: 0; }
 html.no-intro .intro { display: none; }
 html:not(.no-intro) { overflow: hidden; }
-
-/* The two leaves are the backdrop; they swing open at the end. */
-.leaf { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--color-ink) radial-gradient(circle, rgb(255 255 255 / 0.08) 22%, transparent 25%) 0 0 / 1.4rem 1.4rem; }
-.leaf-l { left: 0; transform-origin: left; }
-.leaf-r { right: 0; transform-origin: right; }
-html.intro-leaving:not(.no-intro) .leaf-l { animation: open-l 0.8s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
-html.intro-leaving:not(.no-intro) .leaf-r { animation: open-r 0.8s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
-html.intro-leaving:not(.no-intro) :is(.press-stage, .intro-text, .intro-skip) { animation: away 0.55s ease-in forwards; }
-
-.press-stage { container-type: inline-size; position: relative; width: min(100vw, 72rem, 150svh); aspect-ratio: 100 / 52; perspective: 130cqw; perspective-origin: 50% 20%; --pop: 2.1; }
-@media (max-width: 47.99rem) { .press-stage { width: 128vw; margin-inline: -14vw; --pop: 2.4; } }
-.press { position: absolute; left: 0; top: 9cqw; width: 100cqw; height: 34cqw; transform-style: preserve-3d; transform: rotateX(52deg); }
-
-/* The bed with its moving belt. */
-.bed { position: absolute; inset: 3cqw -2cqw; border-radius: 1.5cqw; background: repeating-linear-gradient(90deg, #2b2c49 0 3cqw, #24253f 3cqw 6cqw); box-shadow: 0 0 0 0.5cqw #3b3d63, 0 6cqw 8cqw rgb(0 0 0 / 0.55); animation: belt 0.5s linear infinite, clear 0.3s ease-in 3.05s forwards; }
-
-/* A roller: a cylinder lying across the bed, shaded round, with bands that show it turning. */
-.roller { position: absolute; top: 0; height: 34cqw; width: 5.6cqw; margin-left: -2.8cqw; left: var(--x); border-radius: 4cqw / 2.4cqw; transform: translateZ(4.5cqw); background:
-    linear-gradient(90deg, rgb(0 0 0 / 0.55), rgb(255 255 255 / 0.45) 35%, transparent 55%, rgb(0 0 0 / 0.6)),
-    repeating-linear-gradient(180deg, var(--ink) 0 3cqw, color-mix(in oklab, var(--ink) 72%, black) 3cqw 4cqw);
-  box-shadow: 0 0 3cqw -0.5cqw var(--ink); animation: spin 0.35s linear infinite, drop-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, clear 0.25s ease-in 3.05s forwards; animation-delay: 0s, var(--in), 3.05s; }
-.roller::after { content: attr(data-ink); position: absolute; left: 0.2cqw; bottom: -1.2cqw; display: grid; place-items: center; width: 5.2cqw; height: 5.2cqw; border: 0.45cqw solid #fff; border-radius: 50%; background: var(--ink); font: 700 2.4cqw var(--font-display); color: #fff; text-shadow: 0 0 0.4cqw rgb(0 0 0 / 0.7); }
-.r-c { --x: 32cqw; --ink: #00a8e8; --in: 0.05s; }
-.r-m { --x: 46cqw; --ink: #e6007e; --in: 0.15s; }
-.r-y { --x: 60cqw; --ink: #ffd400; --in: 0.25s; }
-.r-k { --x: 74cqw; --ink: #16172b; --in: 0.35s; }
-
-/* The sheet. It moves at a steady speed under the rollers (0.4s to 3.1s), then lifts off and faces the camera. */
-.print { position: absolute; left: -13cqw; top: -4cqw; width: 52cqw; height: 40cqw; overflow: hidden; border-radius: 0.4cqw; background: #fbfaf6; color: var(--color-ink); box-shadow: 0 1cqw 3cqw rgb(0 0 0 / 0.45); animation: run 5s both; }
-.ink { position: absolute; inset: 0; mix-blend-mode: multiply; animation: lay 0.69s linear both; }
-.ink svg { display: block; width: 100%; height: 100%; font-family: var(--font-display); }
-/* Each layer appears as that part of the sheet passes its roller. */
-.ink-c { animation-delay: 1.3s; }
-.ink-m { animation-delay: 1.67s; }
-.ink-y { animation-delay: 2.04s; }
-.ink-k { animation-delay: 2.41s; mix-blend-mode: normal; }
-.shine { position: absolute; inset: -30% auto -30% -40%; width: 28%; rotate: 18deg; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.85), transparent); animation: shine 0.6s ease-in-out 3.85s forwards; }
-
-/* A burst of ink dots as the poster lands in front. */
-.burst { position: absolute; left: 50%; top: 55%; }
-.burst i { position: absolute; width: 2.2cqw; height: 2.2cqw; margin: -1.1cqw; border-radius: 50%; background: var(--c); opacity: 0; rotate: var(--a); animation: burst 0.8s cubic-bezier(0.1, 0.7, 0.3, 1) 3.75s forwards; }
-
-.intro-text { position: relative; display: grid; justify-items: center; gap: 0.7rem; font-weight: 700; letter-spacing: 0.04em; animation: fade-up 0.5s ease-out 0.3s backwards, hush 0.3s ease-in 3.2s forwards; }
-.intro-text p { margin: 0; font-size: 0.95rem; color: rgb(255 255 255 / 0.85); }
-.intro-bar { width: min(16rem, 60vw); height: 4px; overflow: hidden; border-radius: 2px; background: rgb(255 255 255 / 0.2); }
-.intro-bar::after { content: ""; display: block; height: 100%; background: linear-gradient(90deg, #00a8e8, #e6007e, #ffd400); transform-origin: left; animation: intro-fill 4.1s linear both; }
-.intro-skip { position: absolute; right: 1rem; top: 1rem; z-index: 2; min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; border: 2px solid rgb(255 255 255 / 0.6); border-radius: 0.6rem; padding: 0 1rem; font-weight: 700; color: #fff; background: rgb(0 0 0 / 0.25); }
+html.intro-leaving:not(.no-intro) .intro { animation: intro-out 0.7s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+.intro-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro-bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; background: linear-gradient(90deg, #00a8e8, #e6007e, #ffd400); transform: scaleX(var(--at)); transform-origin: left; transition: transform 0.25s linear; }
+.intro-skip { position: absolute; right: 1rem; top: 1rem; z-index: 2; min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; border: 2px solid rgb(255 255 255 / 0.6); border-radius: 0.6rem; padding: 0 1rem; font-weight: 700; color: #fff; background: rgb(0 0 0 / 0.35); }
 .intro-skip:hover { background: rgb(255 255 255 / 0.15); }
-
-@keyframes run {
-  0%, 8% { transform: translate3d(-30cqw, 0, 0.6cqw) scale(0.5); animation-timing-function: linear; }
-  62% { transform: translate3d(74cqw, 0, 0.6cqw) scale(0.5); animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1.15); }
-  78% { transform: translate3d(37cqw, 9cqw, 12cqw) rotateX(-52deg) scale(calc(var(--pop) * 0.5)); animation-timing-function: linear; }
-  100% { transform: translate3d(37cqw, 9cqw, 13cqw) rotateX(-52deg) scale(calc(var(--pop) * 0.525)); }
-}
-@keyframes lay { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-@keyframes belt { to { background-position: 6cqw 0; } }
-@keyframes spin { to { background-position: 0 0, 0 4cqw; } }
-@keyframes drop-in { from { opacity: 0; transform: translateZ(22cqw); } }
-@keyframes clear { to { opacity: 0; translate: 0 8cqw; } }
-@keyframes shine { to { translate: 620% 0; } }
-@keyframes burst { 0% { opacity: 1; transform: translateX(8cqw) scale(1.4); } 100% { opacity: 0; transform: translateX(44cqw) scale(0.2); } }
-@keyframes fade-up { from { opacity: 0; translate: 0 0.8rem; } }
-@keyframes hush { to { opacity: 0; } }
-@keyframes intro-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes open-l { to { transform: rotateY(-95deg); opacity: 0.6; } }
-@keyframes open-r { to { transform: rotateY(95deg); opacity: 0.6; } }
-@keyframes away { to { opacity: 0; scale: 1.18; } }
-
+@keyframes intro-out { to { opacity: 0; scale: 1.12; } }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } html:not(.no-intro) { overflow: auto; } }

@@ -50,7 +50,7 @@ Home hands a quote to the products page with `products/?add=id|size|paper|both|q
 | `src/PrintTable.tsx`, `src/print.css` | The hero picture: sample prints in CSS, linking to products |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
-| `public/intro.js`, `src/intro.css` | Welcome screen: decides before first paint whether it plays; the animation is CSS |
+| `public/intro.js`, `src/intro.css` | Welcome screen: decides before first paint whether it plays; it plays the film in `public/intro` (source in `film/`) |
 | `src/index.css` | Theme colours (ink, magenta, cyan, sun), fonts, halftone tiles, paper pile |
 | `public/photos/`, `PHOTOS.md` | hero, s1, s2, s6, s8 (webp) and their sources |
 
@@ -62,6 +62,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Welcome screen is now a rendered film (owner found the CSS press fake). A 3D four-colour press (steel and inked cylinders, gears, feeder and delivery stacks) prints the shop poster, which then comes forward. 5 s, `public/intro/press-wide.mp4` (1.3 MB) and `press-tall.mp4` (0.8 MB), source in `film/`. `public/intro.js` loads the film only when it will play, skips it if it has not started in 3 s or autoplay is refused, and keeps once per visit, reduced motion off, Skip and Escape. The earlier CSS press is gone.
 - 2026-12-19: Welcome screen rebuilt as a 5-second "press run" (`src/intro.css`, markup in the five HTML files, timings in `public/intro.js`). A sheet travels on a tilted press under four turning ink rollers (C, M, Y, K) and each layer of a poster appears as it passes; the finished poster flies up with a shine and a burst of ink dots, then the screen folds open like a brochure onto the page. CSS only. Same rules as before: once per visit, off with reduced motion, Skip and Escape end it.
 - 2026-12-19: Gallery page (`src/GalleryPage.tsx`, `src/gallery.css`). A tiled wall mixes the six product drawings with four press photos, every tile captioned and filtered by All, Sample designs or At the press; captions say the photos are stock and the drawings are not finished jobs. The viewer works with buttons, arrow keys and swipe, shows the position, and drawings link to their prices. Removed `s5` (it showed real officials' names on their cards, against rule 4) and the unrelated `s3`, `s4`, `s7`; page headers, photo strip and preloads point at the remaining photos.
 - 2026-12-19: About page (`src/About.tsx`, `src/about.css`). Story beside a collage of the product drawings and four plain facts taken from the price list; a five-stage "file to hands" line (file check, proof, print, cut and fold, collect) that fills with ink colours on scroll; every paper in the price list as a drawn swatch with the products it is offered on; a tick-off "Is your file ready?" checklist with a progress bar and a WhatsApp button (ticks are not saved); the FAQ; a closing band. The old stock photo of print defects is no longer used here.
