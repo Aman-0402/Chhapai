@@ -2,7 +2,7 @@ import { useEffect, useState, type Dispatch, type FormEvent, type KeyboardEvent,
 import { Check, MessageCircle, Plus, X } from "lucide-react";
 import { addJob, jobsTotal, quote, removeJob } from "./logic.js";
 import { JobForm, rupees, type Job, type Product } from "./extras";
-import { ProductArt } from "./ProductArt";
+import { still3d, Turn3D } from "./Turn3D";
 import { PLACE } from "./site";
 import "./products.css";
 
@@ -69,7 +69,7 @@ export function ProductsPage({ jobs, setJobs, send }: { jobs: Job[]; setJobs: Di
                 // On a phone the options are below the tiles: bring them into view so the tap visibly does something.
                 if (matchMedia("(max-width: 47.99rem)").matches) document.querySelector(".shop-setup")?.scrollIntoView();
               }}>
-                <ProductArt product={p} />
+                <Turn3D product={p} />
                 <span className="tile-name">{p.name}</span>
                 <span className="tile-from">from {rupees(fromPrice(p))}</span>
                 {count > 0 && <span className="tile-count">{count}<span className="sr-only"> in your list</span></span>}
@@ -85,7 +85,7 @@ export function ProductsPage({ jobs, setJobs, send }: { jobs: Job[]; setJobs: Di
         {PLACE.products.map((p) => (
           <div key={p.id} id={`panel-${p.id}`} role="tabpanel" aria-labelledby={`tab-${p.id}`} className="setup" hidden={p.id !== id}>
             <div className="setup-about">
-              <ProductArt product={p} />
+              <Turn3D product={p} />
               <h3>{p.name}</h3>
               <p>{p.text}</p>
             </div>
@@ -103,7 +103,7 @@ export function ProductsPage({ jobs, setJobs, send }: { jobs: Job[]; setJobs: Di
             <ul className="job-items">
               {jobs.map((j, i) => (
                 <li key={`${j.id}-${i}`}>
-                  <ProductArt product={PLACE.products.find((p) => p.id === j.id)!} />
+                  <img src={still3d(j.id)} alt="" width={64} height={64} />
                   <span className="min-w-0 flex-1 font-bold leading-snug">{j.name}
                     <span className="block text-sm font-normal text-muted">{j.size}, {j.paper}, {j.both ? "both sides" : "one side"}, {j.qty.toLocaleString("en-IN")} pieces{j.design ? ", we design it" : ""}</span>
                     <span className="block tabular-nums">{rupees(j.price)}</span>

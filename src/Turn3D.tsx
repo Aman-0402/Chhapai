@@ -6,6 +6,8 @@ import "./turn3d.css";
 const FRAMES = 25;
 const MIDDLE = 12;
 const file = (name: string) => `${import.meta.env.BASE_URL}products3d/${name}.webp`;
+/** The still render of a product, for small pictures that do not turn. */
+export const still3d = (id: string) => file(id);
 
 /**
  * A product rendered in 3D that turns: it follows the mouse across the card, or the scroll on touch screens.
@@ -13,16 +15,17 @@ const file = (name: string) => `${import.meta.env.BASE_URL}products3d/${name}.we
  * With reduced motion only the still picture shows.
  */
 export function Turn3D({ product }: { product: Product }) {
-  const el = useRef<HTMLDivElement>(null);
+  const el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const box = el.current;
     if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const card = box.closest("li") ?? box;
+    const card = box.closest("li, button, .setup-about") ?? box;
     const sheet = box.querySelector<HTMLElement>(".p3d-sheet")!;
     let now = MIDDLE, goal = MIDDLE, raf = 0, asked = false, gone = false;
 
     const paint = () => {
       const f = Math.round(now);
+      box.classList.toggle("turned", f !== MIDDLE); // at rest the sharper still shows
       sheet.style.backgroundPosition = `${(f % 5) * 25}% ${Math.floor(f / 5) * 25}%`;
     };
     const step = () => {
@@ -86,10 +89,10 @@ export function Turn3D({ product }: { product: Product }) {
   }, [product.id]);
 
   return (
-    <div ref={el} className="p3d" style={{ backgroundColor: product.colors[1] }} aria-hidden>
+    <span ref={el} className="p3d" style={{ backgroundColor: product.colors[1] }} aria-hidden>
       <img src={file(product.id)} alt="" width={800} height={427} loading="lazy" decoding="async" />
       <span className="p3d-sheet" />
       <span className="p3d-hint"><Rotate3d size={16} /> 3D</span>
-    </div>
+    </span>
   );
 }

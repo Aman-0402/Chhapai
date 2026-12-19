@@ -16,7 +16,8 @@
 .tile { position: relative; display: flex; cursor: pointer; flex-direction: column; overflow: hidden; border: 3px solid var(--color-line); border-radius: 0.9rem; background: #fff; text-align: left; transition: border-color 0.2s, translate 0.2s, box-shadow 0.25s; }
 .tile:hover { translate: 0 -3px; border-color: color-mix(in oklab, var(--color-magenta) 45%, white); }
 .tile[aria-selected="true"] { border-color: var(--color-magenta); box-shadow: 0 16px 30px -18px rgb(230 0 126 / 0.7); }
-.tile .art { width: 100%; }
+.tile .p3d { width: 100%; }
+.tile .p3d-hint { display: none; }
 .tile-name { padding: 0.5rem 0.65rem 0; font-weight: 700; line-height: 1.25; }
 .tile-from { margin-top: auto; padding: 0.15rem 0.65rem 0.6rem; font-size: 0.85rem; color: var(--color-muted); }
 .tile[aria-selected="true"]::after { content: "✓"; position: absolute; left: 0.45rem; top: 0.45rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--color-magenta); color: #fff; font-weight: 700; }
@@ -26,10 +27,9 @@
 .setup { display: grid; gap: 1.5rem; border: 1px solid var(--color-line); border-radius: 0.75rem; background: #fff; padding: clamp(1rem, 2.5vw, 1.75rem); }
 .setup[hidden] { display: none; }
 @media (min-width: 48rem) { .setup { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
-.setup-about .art { border-radius: 0.6rem; aspect-ratio: 320 / 220; }
+.setup-about .p3d { border-radius: 0.6rem; }
 .setup-about h3 { margin-top: 1rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.15; }
 .setup-about p { color: var(--color-muted); }
-@media (max-width: 47.99rem) { .setup-about .art { aspect-ratio: 320 / 150; } }
 @media (prefers-reduced-motion: no-preference) { .setup:not([hidden]) { animation: setup-in 0.4s cubic-bezier(0.23, 1, 0.32, 1); } }
 @keyframes setup-in { from { opacity: 0; translate: 0 0.8rem; } }
 .btn.is-added { background: var(--color-ink); border-color: var(--color-ink); }
@@ -37,6 +37,6 @@
 /* Step 3. */
 .job-items { display: grid; gap: 0.75rem; }
 .job-items li { display: flex; align-items: flex-start; gap: 0.75rem; border-bottom: 1px solid var(--color-line); padding-bottom: 0.75rem; }
-.job-items .art { width: 4rem; flex: none; aspect-ratio: 1; border-radius: 0.4rem; }
+.job-items img { width: 4rem; height: 4rem; flex: none; border-radius: 0.4rem; object-fit: cover; }
 @media (prefers-reduced-motion: no-preference) { .job-items li { animation: job-in 0.35s cubic-bezier(0.23, 1, 0.32, 1); } }
 @keyframes job-in { from { opacity: 0; translate: 1rem 0; } }
