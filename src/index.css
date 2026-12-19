@@ -38,13 +38,6 @@ article:hover .sheet, li:hover > a > .sheet { animation-duration: 3s; }
 .cmyk i:nth-child(3) { background: var(--color-sun); }
 .cmyk i:nth-child(4) { background: var(--color-ink); }
 
-/* Big blurred colour dots drifting over the Home hero. */
-.dot { position: absolute; border-radius: 50%; mix-blend-mode: screen; opacity: 0.55; filter: blur(2px); animation: drift 9s ease-in-out infinite alternate; pointer-events: none; }
-.dot-c { width: 14rem; height: 14rem; background: var(--color-cyan); right: 8%; top: 12%; }
-.dot-m { width: 11rem; height: 11rem; background: var(--color-magenta); right: 22%; bottom: 10%; animation-delay: -3s; }
-.dot-y { width: 8rem; height: 8rem; background: var(--color-sun); right: 3%; bottom: 22%; animation-delay: -6s; }
-@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-2.5rem, 1.5rem) scale(1.15); } }
-@media (max-width: 47.99rem) { .dot { opacity: 0.3; } .dot-c { width: 8rem; height: 8rem; } .dot-m { width: 6rem; height: 6rem; } .dot-y { display: none; } }
 
 /* A pile of paper that grows with the quantity. */
 .stack { position: relative; width: min(100%, 16rem); aspect-ratio: 1; }

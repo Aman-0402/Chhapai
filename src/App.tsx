@@ -1,5 +1,5 @@
-import { lazy, Suspense, useState, type CSSProperties, type FormEvent } from "react";
-import { MapPin, MessageCircle, Phone, Printer, X } from "lucide-react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import { Check, MapPin, MessageCircle, Phone, Printer, X } from "lucide-react";
 import { addJob, jobFromParam, jobMessage, jobsTotal, removeJob, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
@@ -8,8 +8,7 @@ import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { JobForm, QuoteBuilder, rupees, STATS, WORDS, type Job, type Product } from "./extras";
 
-import { wants3D } from "./wants3d";
-const Hero3D = lazy(() => import("./Hero3D"));
+import { PrintTable } from "./PrintTable";
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a print job.`);
@@ -40,7 +39,6 @@ function Card({ product, onAdd }: { product: Product; onAdd: (job: Job) => void 
 export default function App() {
   useFx();
   useFlair();
-  const [show3D] = useState(() => page === "home" && wants3D());
   const [jobs, setJobs] = useState<Job[]>(startJobs);
   const count = jobs.length;
 
@@ -49,6 +47,10 @@ export default function App() {
     const name = String(new FormData(e.currentTarget).get("name"));
     if (jobs.length) window.open(whatsappUrl(PLACE.phone, jobMessage(PLACE.name, jobs, name)), "_blank", "noopener");
   };
+
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, []);
 
   const listLink = page === "main" ? "#jobs" : href("products/#jobs");
   const Head = ({ title, text, image }: { title: string; text: string; image: string }) => (
@@ -81,12 +83,20 @@ export default function App() {
           <>
             <section className="hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white [--shade:linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]">
               <img src={photo("hero")} alt="" fetchPriority="high" onError={(e) => e.currentTarget.remove()} />
-              {show3D ? <Suspense fallback={null}><Hero3D /></Suspense> : <><span className="dot dot-c" aria-hidden /><span className="dot dot-m" aria-hidden /><span className="dot dot-y" aria-hidden /></>}
-              <div className="wrap relative">
-                <p className="font-bold uppercase tracking-[0.25em] text-sun">{PLACE.tagline}</p>
-                <h1 className="mt-4 max-w-4xl font-display text-5xl font-bold leading-tight md:text-7xl"><Words text="Print it. Fold it." /> <em className="text-sun"><Words text="Stick it." from={4} /></em></h1>
-                <p className="mt-5 max-w-lg text-lg text-white/80">Pamphlets, brochures, stickers, cards and banners. Set it up, see the price and send it on WhatsApp.</p>
-                <a className="btn mt-8 border-sun bg-sun text-ink" href="#price">Get a price</a>
+              <div className="wrap relative grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+                <div>
+                  <p className="font-bold uppercase tracking-[0.25em] text-sun">{PLACE.tagline}</p>
+                  <h1 className="mt-4 max-w-4xl font-display text-5xl font-bold leading-tight md:text-7xl lg:text-6xl 2xl:text-7xl"><Words text="Print it. Fold it." /> <em className="block text-sun"><Words text="Stick it." from={4} /></em></h1>
+                  <p className="mt-5 max-w-lg text-lg text-white/80">Pamphlets, brochures, stickers, cards and banners. Set it up, see the price and send it on WhatsApp.</p>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <a className="btn border-sun bg-sun text-ink" href="#price">Get a price</a>
+                    <a className="btn border-white/60 text-white" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />Send your file<span className="sr-only"> on WhatsApp (opens in a new tab)</span></a>
+                  </div>
+                  <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-white/80">
+                    {["See a guide price first", "Proof before printing", "No online payment"].map((t) => <li key={t} className="flex items-center gap-2"><Check size={16} className="text-sun" aria-hidden />{t}</li>)}
+                  </ul>
+                </div>
+                <PrintTable />
               </div>
             </section>
 

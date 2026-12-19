@@ -1,0 +1,57 @@
+/* Sample prints on the hero. Everything is sized in cqw, so the layout is the same at any width. */
+.ptable { --px: 0; --py: 0; position: relative; container-type: inline-size; width: min(100%, 34rem); aspect-ratio: 10 / 8.6; justify-self: center; font-family: var(--font-display); }
+.piece { position: absolute; display: block; border-radius: 1.2cqw; box-shadow: 0 3cqw 5cqw -1.5cqw rgb(0 0 0 / 0.65); translate: calc(var(--px) * var(--d) * 1cqw) calc(var(--py) * var(--d) * 1cqw); rotate: var(--r); transition: translate 0.4s ease-out, scale 0.25s ease, rotate 0.25s ease; }
+.piece:hover, .piece:focus-visible { scale: 1.06; rotate: 0deg; z-index: 5; }
+.piece > span { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
+.piece b { line-height: 1; text-transform: uppercase; }
+.piece small { font-family: var(--font-sans); line-height: 1.35; }
+
+.flyer { --r: -7deg; --d: 2.5; left: 2%; top: 3%; width: 49%; height: 76%; background: #e6007e; color: #fff; }
+.flyer > span { justify-content: space-between; padding: 5cqw 4.5cqw 12cqw; background: radial-gradient(circle, rgb(255 255 255 / 0.22) 30%, transparent 33%) 0 0 / 3.2cqw 3.2cqw; }
+.flyer b { font-size: 7.4cqw; }
+.flyer i { align-self: center; width: 22cqw; height: 22cqw; border-radius: 50%; background: #ffd400; box-shadow: -5cqw 2cqw 0 -3cqw #00a8e8, 5cqw -1cqw 0 -4cqw #fff; }
+.flyer small { font-size: 2.6cqw; font-weight: 700; }
+
+.banner { --r: 4deg; --d: 1.2; right: 0; top: 8%; width: 49%; height: 27%; background: #00a8e8; color: #1a1a2e; }
+.banner > span { align-items: center; justify-content: center; border: 0.5cqw dashed rgb(26 26 46 / 0.45); padding: 2cqw; text-align: center; }
+.banner b { font-size: 5.6cqw; }
+.banner::before, .banner::after { content: ""; position: absolute; z-index: 1; top: 2cqw; width: 2cqw; height: 2cqw; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 0.5cqw rgb(26 26 46 / 0.5); }
+.banner::before { left: 2cqw; }
+.banner::after { right: 2cqw; }
+
+.vcard { --r: -3deg; --d: 5; right: 3%; bottom: 8%; width: 50%; height: 33%; background: #fbfaf6; color: #1a1a2e; }
+.vcard > span { justify-content: flex-end; gap: 1cqw; padding: 3.5cqw; }
+.vcard::before { content: ""; position: absolute; inset: 1cqw -1cqw -1cqw 1cqw; z-index: -1; border-radius: inherit; background: #d9d9e6; }
+.vcard b { font-size: 5cqw; }
+.vcard small { font-size: 2.5cqw; }
+.vcard .cmyk { position: absolute; top: 3.5cqw; right: 3.5cqw; width: 6cqw; height: 6cqw; }
+
+.sticker { --r: 10deg; --d: 7; left: 24%; bottom: 1%; z-index: 2; width: 25%; height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 1.2cqw; }
+.sticker > span { align-items: center; justify-content: center; gap: 1cqw; background: #ffd400; color: #1a1a2e; text-align: center; }
+.sticker b { font-size: 5.4cqw; }
+.sticker small { font-size: 2.3cqw; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* Press registration marks. */
+.reg { position: absolute; width: 6cqw; height: 6cqw; border: 1px solid rgb(255 255 255 / 0.6); border-radius: 50%; }
+.reg::before, .reg::after { content: ""; position: absolute; background: rgb(255 255 255 / 0.6); }
+.reg::before { left: 50%; top: -35%; width: 1px; height: 170%; }
+.reg::after { top: 50%; left: -35%; height: 1px; width: 170%; }
+.reg-a { right: 6%; top: -1%; }
+.reg-b { left: 8%; bottom: 7%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Prints are dealt onto the table as the welcome screen leaves, then breathe gently. */
+  html:is(.no-intro, .intro-leaving) .piece { animation: deal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  html:is(.no-intro, .intro-leaving) .flyer { animation-delay: 0.1s; }
+  html:is(.no-intro, .intro-leaving) .banner { animation-delay: 0.22s; }
+  html:is(.no-intro, .intro-leaving) .vcard { animation-delay: 0.34s; }
+  html:is(.no-intro, .intro-leaving) .sticker { animation-delay: 0.5s; }
+  .piece > span { animation: bob 6s ease-in-out infinite alternate; }
+  .banner > span { animation-delay: -1.5s; }
+  .vcard > span { animation-delay: -3s; }
+  .sticker > span { animation-delay: -4.5s; }
+  .reg { animation: reg-turn 14s linear infinite; }
+}
+@keyframes deal { from { opacity: 0; transform: translateY(-14cqw) scale(1.18) rotate(8deg); } }
+@keyframes bob { from { transform: translateY(-0.7cqw); } to { transform: translateY(0.7cqw); } }
+@keyframes reg-turn { to { rotate: 360deg; } }

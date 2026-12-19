@@ -19,7 +19,7 @@ stationery), shown to owners in Bokaro Steel City to sell them a website. Englis
 
 - Live: https://aman-0402.github.io/Chhapai/
 - Code: https://github.com/Aman-0402/Chhapai
-- Stack: React 19, TypeScript, Vite 8, Tailwind CSS 4, lucide-react, Lenis (smooth scroll), three.js (hero only).
+- Stack: React 19, TypeScript, Vite 8, Tailwind CSS 4, lucide-react, Lenis (smooth scroll).
 - Prices are guide prices (invented for the demo). The shop confirms the real price. No payment online.
 
 ## Pages
@@ -28,7 +28,7 @@ Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.
 
 | URL | Page | Holds |
 |---|---|---|
-| `/` | Home | Hero with 3D sheets and roll (drifting colour dots without 3D), photo strip, what we print, counted numbers, live price builder with a growing paper pile, word band, steps, closing band |
+| `/` | Home | Hero with sample prints laid on a table, photo strip, what we print, counted numbers, live price builder with a growing paper pile, word band, steps, closing band |
 | `/products/` | Main | A card per product with size, paper, quantity, sides and design help, plus the job list that sends on WhatsApp |
 | `/about/` | About | Story, photo, FAQ |
 | `/gallery/` | Gallery | Photo grid with lightbox |
@@ -44,7 +44,7 @@ Home hands a quote to the products page with `products/?add=id|size|paper|both|q
 | `src/logic.js` | Quantity discount, quote, job list, WhatsApp message, address parsing. Tested in `test/`. |
 | `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
 | `src/extras.tsx` | `JobForm` (options and live price), `QuoteBuilder` (Home), stats and marquee words |
-| `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D hero and the check for who gets it |
+| `src/PrintTable.tsx`, `src/print.css` | The hero picture: sample prints in CSS, linking to products |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
 | `public/intro.js`, `src/intro.css` | Welcome screen: decides before first paint whether it plays; the animation is CSS |
@@ -59,6 +59,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: New Home hero. The 3D sheets and roll (and the colour blobs on phones) are replaced by `src/PrintTable.tsx` + `src/print.css`: a flyer, banner, visiting card and round sticker drawn in CSS (placeholder words only), each linking to that product on the Products page. They are dealt onto the table after the welcome screen, lean with the mouse, bob gently and straighten on hover or focus; still with reduced motion. They show on phones too. Text side gained a "Send your file" WhatsApp button and three facts (guide price first, proof before printing, no online payment). `three` removed (`Hero3D.tsx`, `wants3d.ts` deleted; see git history to restore). Links with `#product` now scroll to the product after the page draws.
 - 2026-12-19: Welcome screen (`public/intro.js`, `src/intro.css`, markup in all five HTML files). A paper sheet slides in and the word "Chhapai" is printed in four passes (cyan, magenta, yellow, black), a little out of register, then snaps into place, with crop marks, colour bars and a progress line. About 3.5 s, then it slides up and away. Plays once per visit (sessionStorage `ch-intro`), never with reduced motion, Skip button and Escape end it at once. Page headings are not animated by it. axe 0 violations while it plays.
 - 2026-12-19: Accessibility and speed pass (first audit; live Lighthouse before: all pages 92 to 100 perf, 98 to 100 a11y, Gallery desktop CLS 0.09, About mobile LCP 3.4 s). Fixes: product names on the Products page are now `h2` (heading order: h1 then h3 skipped a level; axe now 0 violations on all five pages); each page's hero photo is preloaded at build time (`preload` plugin in `vite.config.ts`, map of page to photo; the photo is drawn by React so the browser could not find it in the HTML); gallery photos carry width and height so tiles have their space before loading (no footer shift); three big photos (`s3`, `s6`, `s8`) re-encoded to 1280 px wide, 354/407/395 KB down to 184/217/160 KB. No sideways scroll at 320 and 390.
 - 2026-12-18: added README.md (what the site is, live link, pages).

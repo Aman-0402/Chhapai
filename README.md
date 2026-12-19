@@ -11,7 +11,7 @@ A frontend-only sample website for digital print shops (pamphlets, brochures, st
 
 | Page | URL | What it holds |
 |---|---|---|
-| Home | `/` | Hero with a 3D scene, stats strip, the signature tool, marquee, steps, FAQ |
+| Home | `/` | Hero with sample prints, stats strip, price builder, marquee, steps |
 | Products | `/products/` | Main page: the full offer and the booking or order form |
 | About | `/about/` | Story and team |
 | Gallery | `/gallery/` | Photo grid |
