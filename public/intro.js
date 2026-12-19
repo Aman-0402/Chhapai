@@ -9,8 +9,8 @@
   } catch (e) {}
   if (skip) { root.classList.add('no-intro'); return; }
   function end() { root.classList.add('no-intro'); }
-  setTimeout(function () { root.classList.add('intro-leaving'); }, 3500);
-  setTimeout(end, 4300);
+  setTimeout(function () { root.classList.add('intro-leaving'); }, 4200);
+  setTimeout(end, 5000);
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.intro-skip')) end(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') end(); });
 })();
