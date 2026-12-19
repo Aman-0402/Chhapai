@@ -3,11 +3,12 @@ import { Check, MapPin, MessageCircle, Phone, Printer } from "lucide-react";
 import { jobFromParam, jobMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, PhotoStrip, useFx, Words } from "./fx";
-import { Band, Faq, Gallery, Steps } from "./sections";
+import { Band, Faq, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { QuoteBuilder, rupees, STATS, WORDS, type Job } from "./extras";
 
+import { GalleryPage } from "./GalleryPage";
 import { AboutStory } from "./About";
 import { ProductsPage } from "./Products";
 import { PrintTable } from "./PrintTable";
@@ -87,7 +88,7 @@ export default function App() {
               </div>
             </section>
 
-            <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
+            <div className="py-4"><PhotoStrip names={["s1", "s2", "s6", "s8", "hero"]} /></div>
 
             <section className="wrap py-14">
               <h2 className="title" data-reveal>What we print</h2>
@@ -124,7 +125,7 @@ export default function App() {
 
         {page === "about" && (
           <>
-            <Head title="About the shop" text="Clean prints, quick proofs." image="s3" />
+            <Head title="About the shop" text="Clean prints, quick proofs." image="s1" />
             <AboutStory />
             <Faq items={[["What files can I send?", "PDF is best. We also take CDR, PSD, AI, PNG and JPG. High-resolution files print sharper."], ["Can you design it for me?", `Yes. Tick "Please design it for me" and the shop adds a flat design fee of ${rupees(PLACE.designFee)} per job.`], ["Will I see a proof first?", "Yes. The shop sends a proof on WhatsApp. Printing starts after you approve it."], ["How long does it take?", "Most small jobs are ready the same or next day. Large runs and banners take a little longer. The shop tells you when you send the job."], ["Do you deliver?", "Ask on WhatsApp. Local delivery can usually be arranged."], ["Is the price final?", "The price on this site is a guide. The shop confirms the final price after seeing your file."]]} />
             <Band image="s2" title="Got something to print?"><a href={href("products/")}>See prices</a></Band>
@@ -133,14 +134,14 @@ export default function App() {
 
         {page === "gallery" && (
           <>
-            <Head title="Gallery" text="A look at the press and the paper." image="s6" />
-            <Gallery names={["hero", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]} />
+            <Head title="Gallery" text="Sample designs and a look at the press." image="s6" />
+            <GalleryPage />
           </>
         )}
 
         {page === "contact" && (
           <>
-            <Head title="Contact" text="Visit the shop or send your file on WhatsApp." image="s5" />
+            <Head title="Contact" text="Visit the shop or send your file on WhatsApp." image="s2" />
             <section className="wrap grid gap-8 py-14 md:grid-cols-3">
               <div data-reveal>
                 <h2 className="text-2xl font-extrabold">Hours</h2>

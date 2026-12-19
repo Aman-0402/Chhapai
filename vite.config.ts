@@ -19,7 +19,7 @@ const csp: Plugin = {
 
 // Preload the page's hero photo so it does not wait for the script to run (it is drawn by React, so the browser
 // cannot find it in the HTML). Each page's photo matches the `image` given to its <Head> in src/App.tsx.
-const heroes: Record<string, string> = { home: "hero", products: "s2", about: "s3", gallery: "s6", contact: "s5" };
+const heroes: Record<string, string> = { home: "hero", products: "s2", about: "s1", gallery: "s6", contact: "s2" };
 const preload: Plugin = {
   name: "preload",
   apply: "build",

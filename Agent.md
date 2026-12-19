@@ -45,13 +45,14 @@ Home hands a quote to the products page with `products/?add=id|size|paper|both|q
 | `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
 | `src/Products.tsx`, `src/products.css` | Products page: jump chips, product cards, job list |
 | `src/About.tsx`, `src/about.css` | About page: story, stages, papers, file checklist |
+| `src/GalleryPage.tsx`, `src/gallery.css` | Gallery: filters, tiles, viewer |
 | `src/extras.tsx` | `JobForm` (options and live price), `QuoteBuilder` (Home), stats and marquee words |
 | `src/PrintTable.tsx`, `src/print.css` | The hero picture: sample prints in CSS, linking to products |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
 | `public/intro.js`, `src/intro.css` | Welcome screen: decides before first paint whether it plays; the animation is CSS |
 | `src/index.css` | Theme colours (ink, magenta, cyan, sun), fonts, halftone tiles, paper pile |
-| `public/photos/`, `PHOTOS.md` | hero, s1 to s8 (webp) and their sources |
+| `public/photos/`, `PHOTOS.md` | hero, s1, s2, s6, s8 (webp) and their sources |
 
 ## Commands
 
@@ -61,6 +62,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Gallery page (`src/GalleryPage.tsx`, `src/gallery.css`). A tiled wall mixes the six product drawings with four press photos, every tile captioned and filtered by All, Sample designs or At the press; captions say the photos are stock and the drawings are not finished jobs. The viewer works with buttons, arrow keys and swipe, shows the position, and drawings link to their prices. Removed `s5` (it showed real officials' names on their cards, against rule 4) and the unrelated `s3`, `s4`, `s7`; page headers, photo strip and preloads point at the remaining photos.
 - 2026-12-19: About page (`src/About.tsx`, `src/about.css`). Story beside a collage of the product drawings and four plain facts taken from the price list; a five-stage "file to hands" line (file check, proof, print, cut and fold, collect) that fills with ink colours on scroll; every paper in the price list as a drawn swatch with the products it is offered on; a tick-off "Is your file ready?" checklist with a progress bar and a WhatsApp button (ticks are not saved); the FAQ; a closing band. The old stock photo of print defects is no longer used here.
 - 2026-12-19: Products page (`src/Products.tsx`, `src/products.css`, moved out of `App.tsx`). A sticky row of product chips under the header jumps to each product and lights the one in view. On wide screens the job list sits beside the cards and stays on screen. Cards show how many of that product are in the list, and the add button confirms with "Added to your list". On phones each card starts folded behind "Set up and see price" with a from-price (lowest total for 50), so the page is far shorter; a `#product` link opens that card. Job list rows have the product picture. axe 0 violations, no sideways scroll 320/390/1280.
 - 2026-12-19: Home sections below the hero. The dot-pattern tiles are replaced by drawn pictures of each product (`src/ProductArt.tsx`, `src/art.css`), used on Home and the Products page; parts shift on hover, and on phones the Home cards are short picture-and-text rows. The price builder shows a proof card beside the form (product picture, the chosen quantity, size, paper and sides, and the paper pile). Step cards have icons and a joining line; counted numbers each have an ink colour. Fixed the second row of the word band, which was invisible (outline colour resolved to transparent).
