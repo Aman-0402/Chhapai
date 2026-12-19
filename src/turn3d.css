@@ -1,0 +1,11 @@
+/* 3D product pictures on the Home cards: the still, with the turn sheet laid over it once loaded. */
+.p3d { position: relative; overflow: hidden; aspect-ratio: 15 / 8; }
+.p3d img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.p3d-sheet { position: absolute; inset: 0; background-size: 500% 500%; opacity: 0; }
+.p3d.ready .p3d-sheet { opacity: 1; }
+.p3d-hint { position: absolute; right: 0.5rem; bottom: 0.5rem; display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 999px; background: var(--color-ink); color: #fff; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700; }
+.card3d { transition: translate 0.25s ease, box-shadow 0.25s ease; }
+/* The reveal rule sets its own transition, so the hover lift is added to it here. */
+.fx li.card3d.in { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), translate 0.25s ease, box-shadow 0.25s ease; }
+.card3d:hover { translate: 0 -6px; box-shadow: 0 24px 36px -24px rgb(26 26 46 / 0.55); }
+@media (prefers-reduced-motion: reduce) { .p3d-hint { display: none; } }

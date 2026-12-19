@@ -18,7 +18,7 @@ let id = 0; const pending = new Map(); ws.onmessage = (m) => { const d = JSON.pa
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async (e) => (await send("Runtime.evaluate", { expression: e, awaitPromise: true, returnByValue: true })).result.result.value;
 await send("Runtime.enable"); await send("Page.enable");
-await send("Page.navigate", { url: `http://localhost:4193/?w=${w}&h=${h}` });
+await send("Page.navigate", { url: `http://localhost:4193/${process.env.PAGE ?? ""}?w=${w}&h=${h}` });
 for (let i = 0; i < 60 && !(await ev("window.ready === true")); i++) await sleep(250);
 const list = times.length ? times.map(Number) : Array.from({ length: 150 }, (_, i) => i / 30);
 let n = 0;

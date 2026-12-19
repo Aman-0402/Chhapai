@@ -47,6 +47,7 @@ Home hands a quote to the products page with `products/?add=id|size|paper|both|q
 | `src/About.tsx`, `src/about.css` | About page: story, stages, papers, file checklist |
 | `src/GalleryPage.tsx`, `src/gallery.css` | Gallery: filters, tiles, viewer |
 | `src/Contact.tsx`, `src/contact.css` | Contact page: cards, message builder, map, hours |
+| `src/Turn3D.tsx`, `src/turn3d.css` | Turning 3D product pictures on the Home cards |
 | `src/extras.tsx` | `JobForm` (options and live price), `QuoteBuilder` (Home), stats and marquee words |
 | `src/PrintTable.tsx`, `src/print.css` | The hero picture: sample prints in CSS, linking to products |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
@@ -63,6 +64,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Home "What we print" cards show real 3D renders that turn with the mouse (with the scroll on touch screens). `src/Turn3D.tsx`, `public/products3d/`, source in `film/products.js`. No 3D library on the site. Phones show these cards full width now.
 - 2026-12-19: Removed the colour glow that followed the mouse and the spotlight on cards (owner asked). Card tilt, leaning buttons and click burst stay.
 - 2026-12-19: Contact page (`src/Contact.tsx`, `src/contact.css`). Three cards (WhatsApp, visit, hours with an "Open now / Closed now" line worked out in India time), a message builder (topic, product, name, details) with a drawn phone showing the message before it opens in WhatsApp, a drawn map (labelled not to scale) with directions and copy address, and the week's hours with today marked. Hours for the open line are `PLACE.hours` in `src/site.ts`; keep it in step with `hoursText`. Logic in `logic.js`, tested in `test/contact.test.mjs`.
 - 2026-12-19: Products page reworked so it is easier to follow (owner found the lit chip confusing: with three cards side by side it could only light one). Now three numbered steps: 1 pick a product (six picture tiles with from-price, the chosen one framed and ticked, a count when it is in the list; arrow keys work), 2 set it up (only that product, large), 3 send your list (beside it on wide screens). Each product keeps its choices while you look at another. `products/#cards` links open that product. On phones a tap on a tile scrolls to its options. The jump chips and folded cards are gone.

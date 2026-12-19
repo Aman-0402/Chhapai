@@ -8,6 +8,7 @@ dist/
 film/node_modules
 film/fw
 film/ft
+film/frames
 film/prof
 film/font.woff2
 film/package*.json

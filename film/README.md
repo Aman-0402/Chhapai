@@ -13,3 +13,14 @@ ffmpeg -framerate 30 -i ft/%04d.jpg -c:v libx264 -preset veryslow -crf 27 -pix_f
 ```
 
 The Chrome path is set in `rec.mjs`.
+
+# 3D product pictures
+
+Source of `public/products3d/*.webp` (the turning pictures on the Home cards): `products.js` and `products.html`. Needs Python with Pillow as well.
+
+```
+npm i --no-save three
+cp ../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2 font.woff2
+PAGE=products.html node rec.mjs 560 300 frames $(for p in 0 1 2 3 4 5; do for f in $(seq 0 24); do echo -n "$((p*100+f)) "; done; done)
+mkdir -p ../public/products3d && python sprites.py
+```

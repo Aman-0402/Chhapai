@@ -35,11 +35,6 @@
 .statrow > div:nth-child(3) dd::before { background: #ffd400; }
 .statrow > div:nth-child(4) dd::before { background: #1a1a2e; }
 
-/* Phones: the six products as short rows, picture beside the words. */
 @media (max-width: 39.99rem) {
-  .print-list a { display: grid; grid-template-columns: 8rem 1fr; }
-  .print-list .art { aspect-ratio: auto; height: 100%; min-height: 6.5rem; }
-  .print-list .art svg { position: absolute; inset: 0; }
-  .print-list a > div:last-child { padding: 0.75rem; }
   .proof-row .stack { width: 4.5rem; }
 }

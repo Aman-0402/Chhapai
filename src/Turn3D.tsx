@@ -1,0 +1,95 @@
+import { Rotate3d } from "lucide-react";
+import { useEffect, useRef } from "react";
+import type { Product } from "./extras";
+import "./turn3d.css";
+
+const FRAMES = 25;
+const MIDDLE = 12;
+const file = (name: string) => `${import.meta.env.BASE_URL}products3d/${name}.webp`;
+
+/**
+ * A product rendered in 3D that turns: it follows the mouse across the card, or the scroll on touch screens.
+ * The frames are one 5 x 5 sheet (made by film/products.js), fetched only when the card is used or near.
+ * With reduced motion only the still picture shows.
+ */
+export function Turn3D({ product }: { product: Product }) {
+  const el = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = el.current;
+    if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const card = box.closest("li") ?? box;
+    const sheet = box.querySelector<HTMLElement>(".p3d-sheet")!;
+    let now = MIDDLE, goal = MIDDLE, raf = 0, asked = false, gone = false;
+
+    const paint = () => {
+      const f = Math.round(now);
+      sheet.style.backgroundPosition = `${(f % 5) * 25}% ${Math.floor(f / 5) * 25}%`;
+    };
+    const step = () => {
+      now += (goal - now) * 0.2;
+      paint();
+      raf = Math.abs(goal - now) > 0.05 ? requestAnimationFrame(step) : 0;
+    };
+    const turnTo = (part: number) => {
+      goal = Math.min(1, Math.max(0, part)) * (FRAMES - 1);
+      if (!raf) raf = requestAnimationFrame(step);
+    };
+    const load = () => {
+      if (asked) return;
+      asked = true;
+      const img = new Image();
+      img.onload = () => {
+        if (gone) return;
+        sheet.style.backgroundImage = `url(${img.src})`;
+        paint();
+        box.classList.add("ready");
+      };
+      img.src = file(`${product.id}-turn`);
+    };
+
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const move = (e: Event) => {
+        load();
+        const r = card.getBoundingClientRect();
+        turnTo(((e as PointerEvent).clientX - r.left) / r.width);
+      };
+      const leave = () => turnTo(0.5);
+      card.addEventListener("pointermove", move, { passive: true });
+      card.addEventListener("pointerleave", leave);
+      return () => {
+        gone = true;
+        cancelAnimationFrame(raf);
+        card.removeEventListener("pointermove", move);
+        card.removeEventListener("pointerleave", leave);
+      };
+    }
+
+    // Touch screens: turn as the picture travels up the screen.
+    const scroll = () => {
+      const r = box.getBoundingClientRect();
+      turnTo((innerHeight - r.top) / (innerHeight + r.height) * 1.6 - 0.3);
+    };
+    const near = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        load();
+        scroll();
+        addEventListener("scroll", scroll, { passive: true });
+      } else removeEventListener("scroll", scroll);
+    }, { rootMargin: "100px" });
+    near.observe(box);
+    return () => {
+      gone = true;
+      cancelAnimationFrame(raf);
+      near.disconnect();
+      removeEventListener("scroll", scroll);
+    };
+  }, [product.id]);
+
+  return (
+    <div ref={el} className="p3d" style={{ backgroundColor: product.colors[1] }} aria-hidden>
+      <img src={file(product.id)} alt="" width={800} height={427} loading="lazy" decoding="async" />
+      <span className="p3d-sheet" />
+      <span className="p3d-hint"><Rotate3d size={16} /> 3D</span>
+    </div>
+  );
+}

@@ -1,3 +1,4 @@
+import { Turn3D } from "./Turn3D";
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { Check, MessageCircle, Phone, Printer } from "lucide-react";
 import { jobFromParam, jobMessage, whatsappUrl } from "./logic.js";
@@ -13,7 +14,6 @@ import { ContactMain } from "./Contact";
 import { AboutStory } from "./About";
 import { ProductsPage } from "./Products";
 import { PrintTable } from "./PrintTable";
-import { ProductArt } from "./ProductArt";
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a print job.`);
@@ -93,11 +93,11 @@ export default function App() {
 
             <section className="wrap py-14">
               <h2 className="title" data-reveal>What we print</h2>
-              <ul className="print-list mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {PLACE.products.map((p) => (
-                  <li key={p.id} data-reveal data-tilt className="overflow-hidden rounded-lg border border-line bg-white">
+                  <li key={p.id} data-reveal className="card3d overflow-hidden rounded-lg border border-line bg-white">
                     <a href={href(`products/#${p.id}`)} className="block">
-                      <ProductArt product={p} />
+                      <Turn3D product={p} />
                       <div className="p-4">
                         <p className="font-display text-xl font-bold">{p.name}</p>
                         <p className="text-muted">{p.text}</p>
