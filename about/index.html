@@ -8,8 +8,18 @@
     <meta name="description" content="Sample digital print shop website: pamphlets, brochures, stickers, visiting cards and banners, with guide prices and orders on WhatsApp." />
     <title>About | Chhapai | Sample print shop website</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%231a1a2e'/><circle cx='9' cy='9' r='3.5' fill='%2300a8e8'/><circle cx='15' cy='9' r='3.5' fill='%23e6007e'/><circle cx='9' cy='15' r='3.5' fill='%23ffd400'/><circle cx='15' cy='15' r='3.5' fill='%23ffffff'/></svg>" />
+    <script src="%BASE_URL%intro.js"></script>
   </head>
   <body>
+    <div class="intro" role="status" aria-label="Loading Chhapai">
+      <div class="intro-paper" aria-hidden="true">
+        <div class="intro-marks"><i></i><i></i><i></i><i></i></div>
+        <div class="intro-word"><span class="pl-c">Chhapai</span><span class="pl-m">Chhapai</span><span class="pl-y">Chhapai</span><span class="pl-k">Chhapai</span></div>
+        <div class="intro-bars"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="intro-text"><p>Setting your page</p><div class="intro-bar" aria-hidden="true"></div></div>
+      <button type="button" class="intro-skip">Skip</button>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

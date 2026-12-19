@@ -1,0 +1,50 @@
+/* Welcome screen: a sheet goes through the press. Cyan, magenta, yellow and black print one after another,
+   a little out of register, then snap into place. Pure CSS; public/intro.js decides whether it plays. */
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 1.6rem; overflow: hidden; background: var(--color-ink); color: #fff; }
+.intro::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, rgb(255 255 255 / 0.09) 22%, transparent 25%); background-size: 1.4rem 1.4rem; mask-image: radial-gradient(closest-side, transparent 30%, #000); animation: intro-dots 6s linear infinite; }
+html.no-intro .intro { display: none; }
+html.intro-leaving:not(.no-intro) .intro { animation: intro-out 0.8s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+html:not(.no-intro) { overflow: hidden; }
+
+.intro-paper { position: relative; display: grid; place-items: center; width: min(86vw, 42rem); aspect-ratio: 16 / 10; border-radius: 0.35rem; background: #fbfaf6; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(0 0 0 / 0.2); animation: paper-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.intro-marks i { position: absolute; width: 0.9rem; height: 0.9rem; border: 0 solid var(--color-ink); opacity: 0.55; }
+.intro-marks i:nth-child(1) { top: 0.6rem; left: 0.6rem; border-width: 1px 0 0 1px; }
+.intro-marks i:nth-child(2) { top: 0.6rem; right: 0.6rem; border-width: 1px 1px 0 0; }
+.intro-marks i:nth-child(3) { bottom: 0.6rem; left: 0.6rem; border-width: 0 0 1px 1px; }
+.intro-marks i:nth-child(4) { bottom: 0.6rem; right: 0.6rem; border-width: 0 1px 1px 0; }
+
+.intro-word { display: grid; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 13vw, 7rem); line-height: 1; letter-spacing: -0.02em; }
+.intro-word span { grid-area: 1 / 1; mix-blend-mode: multiply; clip-path: inset(-10% 100% -10% 0); animation-fill-mode: both; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+.pl-c { color: #00a8e8; --dx: -0.07em; --dy: -0.04em; animation-name: pass, register-c; animation-duration: 0.45s, 0.5s; animation-delay: 0.6s, 2.15s; }
+.pl-m { color: #e6007e; --dx: 0.07em; --dy: -0.03em; animation-name: pass, register-m; animation-duration: 0.45s, 0.5s; animation-delay: 1s, 2.15s; }
+.pl-y { color: #ffd400; --dx: -0.03em; --dy: 0.06em; animation-name: pass, register-y; animation-duration: 0.45s, 0.5s; animation-delay: 1.4s, 2.15s; }
+.pl-k { color: var(--color-ink); mix-blend-mode: normal; animation-name: pass; animation-duration: 0.45s; animation-delay: 1.8s; }
+.pl-c, .pl-m, .pl-y { translate: var(--dx) var(--dy); }
+.pl-k { translate: 0 0; }
+
+.intro-bars { display: flex; gap: 0.35rem; margin-top: 1.4rem; }
+.intro-bars i { width: 1.6rem; height: 0.5rem; border-radius: 1px; animation: bar-in 0.3s ease-out backwards; }
+.intro-bars i:nth-child(1) { background: #00a8e8; animation-delay: 0.6s; }
+.intro-bars i:nth-child(2) { background: #e6007e; animation-delay: 1s; }
+.intro-bars i:nth-child(3) { background: #ffd400; animation-delay: 1.4s; }
+.intro-bars i:nth-child(4) { background: var(--color-ink); animation-delay: 1.8s; }
+
+.intro-text { display: grid; justify-items: center; gap: 0.7rem; font-weight: 700; letter-spacing: 0.04em; animation: fade-up 0.5s ease-out 0.3s backwards; }
+.intro-text p { margin: 0; font-size: 0.95rem; color: rgb(255 255 255 / 0.85); }
+.intro-bar { width: min(16rem, 60vw); height: 4px; overflow: hidden; border-radius: 2px; background: rgb(255 255 255 / 0.2); }
+.intro-bar::after { content: ""; display: block; height: 100%; background: var(--color-sun); transform-origin: left; animation: intro-fill 3.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.intro-skip { position: absolute; right: 1rem; top: 1rem; z-index: 2; min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; border: 2px solid rgb(255 255 255 / 0.6); border-radius: 0.6rem; padding: 0 1rem; font-weight: 700; color: #fff; background: rgb(0 0 0 / 0.25); }
+.intro-skip:hover { background: rgb(255 255 255 / 0.15); }
+
+@keyframes pass { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -5% -10% 0); } }
+@keyframes register-c { to { translate: 0 0; } }
+@keyframes register-m { to { translate: 0 0; } }
+@keyframes register-y { to { translate: 0 0; } }
+@keyframes paper-in { from { opacity: 0; translate: 0 3rem; rotate: -2deg; } }
+@keyframes bar-in { from { opacity: 0; scale: 0 1; } }
+@keyframes fade-up { from { opacity: 0; translate: 0 0.8rem; } }
+@keyframes intro-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes intro-dots { to { background-position: 1.4rem 0; } }
+@keyframes intro-out { to { opacity: 0; translate: 0 -4rem; } }
+
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } html:not(.no-intro) { overflow: auto; } }
