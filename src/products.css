@@ -1,0 +1,41 @@
+/* Products page: jump chips under the header, product cards, and the job list beside them on wide screens. */
+.jump { position: sticky; top: 7rem; z-index: 15; border-bottom: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-page) 94%, transparent); backdrop-filter: blur(8px); }
+@media (min-width: 48rem) { .jump { top: 4.3rem; } }
+.jump-row { position: relative; display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 0.6rem; scrollbar-width: none; }
+.jump-chip { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; min-height: 2.75rem; border: 1.5px solid var(--color-line); border-radius: 99px; background: #fff; padding: 0 1rem; font-weight: 700; white-space: nowrap; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.jump-chip i { width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+.jump-chip[aria-current="true"] { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
+
+.shop { display: grid; gap: 2.5rem; padding-block: 2rem 3.5rem; }
+.shop-cards { display: grid; gap: 1.25rem; align-content: start; align-items: start; }
+@media (min-width: 40rem) { .shop-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) {
+  .shop { grid-template-columns: minmax(0, 1fr) 21rem; }
+  .shop-list { position: sticky; top: 9rem; align-self: start; max-height: calc(100svh - 10rem); overflow-y: auto; border-radius: 0.5rem; }
+}
+@media (min-width: 90rem) { .shop-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.shop-list { scroll-margin-top: 11rem; }
+
+.pcard { position: relative; overflow: hidden; scroll-margin-top: 11.5rem; border: 1px solid var(--color-line); border-radius: 0.75rem; background: #fff; transition: box-shadow 0.25s, border-color 0.25s; }
+@media (min-width: 48rem) { .pcard { scroll-margin-top: 8.5rem; } }
+.pcard:hover, .pcard:focus-within { border-color: color-mix(in oklab, var(--color-ink) 35%, transparent); box-shadow: 0 18px 34px -24px rgb(26 26 46 / 0.6); }
+.pcard-count { position: absolute; right: 0.6rem; top: 0.6rem; border-radius: 99px; background: var(--color-ink); color: #fff; padding: 0.2rem 0.7rem; font-size: 0.8rem; font-weight: 700; }
+.pcard-toggle { display: none; }
+.btn.is-added { background: var(--color-ink); border-color: var(--color-ink); }
+
+.job-items { display: grid; gap: 0.75rem; }
+.job-items li { display: flex; align-items: flex-start; gap: 0.75rem; border-bottom: 1px solid var(--color-line); padding-bottom: 0.75rem; }
+.job-items .art { width: 4rem; flex: none; aspect-ratio: 1; border-radius: 0.4rem; }
+@media (prefers-reduced-motion: no-preference) { .job-items li { animation: job-in 0.35s cubic-bezier(0.23, 1, 0.32, 1); } }
+@keyframes job-in { from { opacity: 0; translate: 1rem 0; } }
+
+/* Phones: options fold away behind one button. */
+@media (max-width: 39.99rem) {
+  .pcard-toggle { display: flex; min-height: 3rem; align-items: center; justify-content: space-between; gap: 0.75rem; border: 1.5px solid var(--color-magenta); border-radius: 0.5rem; padding: 0.4rem 0.9rem; color: var(--color-magenta); font-weight: 700; text-align: left; }
+  .pcard-toggle small { display: block; font-weight: 400; color: var(--color-muted); }
+  .pcard-toggle svg { flex: none; transition: rotate 0.25s; }
+  .pcard[data-open] .pcard-toggle svg { rotate: 180deg; }
+  .pcard-form { display: none; }
+  .pcard[data-open] .pcard-form { display: block; }
+  .pcard .art { aspect-ratio: 320 / 130; }
+}

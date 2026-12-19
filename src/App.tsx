@@ -1,13 +1,14 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
-import { Check, MapPin, MessageCircle, Phone, Printer, X } from "lucide-react";
-import { addJob, jobFromParam, jobMessage, jobsTotal, removeJob, whatsappUrl } from "./logic.js";
+import { Check, MapPin, MessageCircle, Phone, Printer } from "lucide-react";
+import { jobFromParam, jobMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
-import { JobForm, QuoteBuilder, rupees, STATS, WORDS, type Job, type Product } from "./extras";
+import { QuoteBuilder, rupees, STATS, WORDS, type Job } from "./extras";
 
+import { ProductsPage } from "./Products";
 import { PrintTable } from "./PrintTable";
 import { ProductArt } from "./ProductArt";
 
@@ -20,21 +21,6 @@ const startJobs = (): Job[] => {
   const j = jobFromParam(PLACE.products, new URLSearchParams(location.search).get("add"), extras);
   return j ? [j] : [];
 };
-
-function Card({ product, onAdd }: { product: Product; onAdd: (job: Job) => void }) {
-  return (
-    <article id={product.id} data-reveal data-tilt className="scroll-mt-24 overflow-hidden rounded-lg border border-line bg-white">
-      <ProductArt product={product} />
-      <div className="grid gap-3 p-4 sm:p-5">
-        <div>
-          <h2 className="font-display text-2xl font-bold leading-tight">{product.name}</h2>
-          <p className="text-muted">{product.text}</p>
-        </div>
-        <JobForm product={product} action={(job) => <button type="button" className="btn btn-solid" onClick={() => onAdd(job)}>Add to my job list</button>} />
-      </div>
-    </article>
-  );
-}
 
 export default function App() {
   useFx();
@@ -131,36 +117,7 @@ export default function App() {
         {page === "main" && (
           <>
             <Head title="What we print" text="Set it up, see the guide price and add it to your job list." image="s2" />
-            <section className="wrap py-12">
-              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                {PLACE.products.map((p) => <Card key={p.id} product={p} onAdd={(job) => setJobs((j) => addJob(j, job) as Job[])} />)}
-              </div>
-            </section>
-
-            <section id="jobs" className="wrap scroll-mt-20 pb-14">
-              <form onSubmit={send} className="mx-auto grid max-w-xl gap-4 rounded-lg border border-line bg-white p-5 sm:p-6">
-                <h2 className="font-display text-3xl font-bold">Your job list</h2>
-                {jobs.length === 0 ? (
-                  <p className="text-muted">Empty. Set up a product above and add it.</p>
-                ) : (
-                  <ul className="grid gap-3">
-                    {jobs.map((j, i) => (
-                      <li key={`${j.id}-${i}`} className="flex items-start gap-2 border-b border-line pb-3">
-                        <span className="min-w-0 flex-1 font-bold">{j.name}
-                          <span className="block text-sm font-normal text-muted">{j.size}, {j.paper}, {j.both ? "both sides" : "one side"}, {j.qty.toLocaleString("en-IN")} pieces{j.design ? ", we design it" : ""}</span>
-                        </span>
-                        <span className="font-bold tabular-nums">{rupees(j.price)}</span>
-                        <button type="button" className="btn size-11 p-0" aria-label={`Remove ${j.name} ${j.size}`} onClick={() => setJobs((x) => removeJob(x, i) as Job[])}><X size={16} aria-hidden /></button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <p className="flex justify-between text-xl font-bold" aria-live="polite"><span>Guide total</span><span>{rupees(jobsTotal(jobs))}</span></p>
-                <label className="label">Your name<input className="field" name="name" required maxLength={60} pattern=".*\S.*" autoComplete="name" /></label>
-                <button type="submit" className="btn btn-solid disabled:cursor-default disabled:opacity-50" disabled={!jobs.length}><MessageCircle size={18} aria-hidden />Send on WhatsApp</button>
-                <p className="text-sm text-muted">Guide prices only; the shop confirms the final price. Send your design file on WhatsApp. No online payment. This website stores nothing.</p>
-              </form>
-            </section>
+            <ProductsPage jobs={jobs} setJobs={setJobs} send={send} />
           </>
         )}
 
