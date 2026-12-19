@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Turn3D } from "./Turn3D";
+import "./art.css";
 import { PLACE } from "./site";
 import { href } from "./nav";
 import { QTYS, quote } from "./logic.js";

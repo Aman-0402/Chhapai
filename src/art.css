@@ -1,11 +1,3 @@
-/* Drawn product pictures: faint halftone behind, prints with a soft shadow, parts shift on hover. */
-.art { position: relative; overflow: hidden; aspect-ratio: 320 / 170; background-image: radial-gradient(circle, rgb(26 26 46 / 0.09) 22%, transparent 25%); background-size: 14px 14px; font-family: var(--font-display); }
-.art svg { display: block; width: 100%; height: 100%; }
-.art-move { filter: drop-shadow(0 5px 6px rgb(26 26 46 / 0.28)); transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
-:is(li, article):hover .a1 { transform: translate(-7px, -3px); }
-:is(li, article):hover .a2 { transform: translate(7px, 3px); }
-:is(li, article):hover .a3 { transform: translate(0, -6px); }
-
 /* The proof sheet beside the price builder. */
 .proof { position: relative; width: min(100%, 30rem); justify-self: center; border-radius: 0.5rem; background: #fff; padding: 1.25rem; box-shadow: 0 24px 40px -24px rgb(26 26 46 / 0.55), 0 0 0 1px rgb(26 26 46 / 0.08); }
 .proof > i { position: absolute; width: 0.8rem; height: 0.8rem; border: 0 solid rgb(26 26 46 / 0.55); }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Eye, FileCheck2, MessageCircle, PackageCheck, Printer, Scissors } from "lucide-react";
 import { QTYS, whatsappUrl } from "./logic.js";
 import { rupees } from "./extras";
-import { ProductArt } from "./ProductArt";
+import { Turn3D } from "./Turn3D";
 import { PLACE } from "./site";
 import "./about.css";
 
@@ -73,7 +73,7 @@ export function AboutStory() {
           </dl>
         </div>
         <div className="collage" data-reveal="right" aria-hidden>
-          {["pamphlets", "cards", "stickers"].map((id) => <ProductArt key={id} product={PLACE.products.find((p) => p.id === id)!} />)}
+          {["pamphlets", "cards", "stickers"].map((id) => <Turn3D key={id} product={PLACE.products.find((p) => p.id === id)!} />)}
         </div>
       </section>
 

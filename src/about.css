@@ -8,13 +8,14 @@
 .facts dd { color: var(--color-muted); }
 
 .collage { position: relative; width: min(100%, 34rem); aspect-ratio: 1 / 0.82; justify-self: center; }
-.collage .art { position: absolute; width: 68%; border: 0.4rem solid #fff; border-radius: 0.6rem; box-shadow: 0 20px 36px -18px rgb(26 26 46 / 0.55); transition: rotate 0.35s ease, translate 0.35s ease; }
-.collage .art:nth-child(1) { left: 0; top: 0; rotate: -5deg; }
-.collage .art:nth-child(2) { right: 0; top: 27%; rotate: 4deg; }
-.collage .art:nth-child(3) { left: 8%; bottom: 0; rotate: -2deg; }
-.collage:hover .art { rotate: 0deg; }
-.collage:hover .art:nth-child(1) { translate: -2% -2%; }
-.collage:hover .art:nth-child(3) { translate: -2% 2%; }
+.collage .p3d { position: absolute; width: 68%; border: 0.4rem solid #fff; border-radius: 0.6rem; box-shadow: 0 20px 36px -18px rgb(26 26 46 / 0.55); transition: rotate 0.35s ease, translate 0.35s ease; }
+.collage .p3d-hint { display: none; } /* overlapping pictures: the badges only add clutter */
+.collage .p3d:nth-child(1) { left: 0; top: 0; rotate: -5deg; }
+.collage .p3d:nth-child(2) { right: 0; top: 27%; rotate: 4deg; }
+.collage .p3d:nth-child(3) { left: 8%; bottom: 0; rotate: -2deg; }
+.collage:hover .p3d { rotate: 0deg; }
+.collage:hover .p3d:nth-child(1) { translate: -2% -2%; }
+.collage:hover .p3d:nth-child(3) { translate: -2% 2%; }
 
 /* Five stages on a line: down the left on phones, across on wide screens. The line fills as you scroll. */
 .flow { position: relative; display: grid; gap: 2rem; margin-top: 2.5rem; }
