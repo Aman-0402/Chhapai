@@ -2,13 +2,13 @@ import { useRef, useState, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { photo } from "./fx";
 import { href } from "./nav";
-import { ProductArt } from "./ProductArt";
+import { Turn3D } from "./Turn3D";
 import { PLACE } from "./site";
 import "./gallery.css";
 
 type Item = { key: string; group: "Sample designs" | "At the press"; title: string; note: string; productId?: string; file?: string; height?: number; wide?: boolean };
 
-const designs: Item[] = PLACE.products.map((p) => ({ key: p.id, group: "Sample designs", title: p.name, note: "A drawing to show the idea, not a finished job.", productId: p.id }));
+const designs: Item[] = PLACE.products.map((p) => ({ key: p.id, group: "Sample designs", title: p.name, note: "A 3D render to show the idea, not a finished job.", productId: p.id }));
 // Stock photos (credits in PHOTOS.md), all 1600 wide. They do not show this shop, and the captions say so.
 const photos: Item[] = [
   { key: "hero", group: "At the press", title: "Offset press", note: "Stock archive photo.", file: "hero", height: 1138, wide: true },
@@ -23,7 +23,7 @@ const GROUPS = ["All", "Sample designs", "At the press"];
 function Picture({ item, big = false }: { item: Item; big?: boolean }) {
   return item.file
     ? <img src={photo(item.file)} alt="" width={1600} height={item.height} loading={big ? "eager" : "lazy"} decoding="async" />
-    : <ProductArt product={PLACE.products.find((p) => p.id === item.productId)!} />;
+    : <Turn3D product={PLACE.products.find((p) => p.id === item.productId)!} sway={big} />;
 }
 
 /** Filtered grid with a viewer: arrow keys or a swipe move, Escape closes (a native dialog). */
@@ -31,6 +31,7 @@ export function GalleryPage() {
   const [group, setGroup] = useState(GROUPS[0]);
   const [at, setAt] = useState(0);
   const [dir, setDir] = useState(1);
+  const [open, setOpen] = useState(false);
   const box = useRef<HTMLDialogElement>(null);
   const touch = useRef(0);
   const shown = ITEMS.filter((i) => group === GROUPS[0] || i.group === group);
@@ -54,7 +55,7 @@ export function GalleryPage() {
       <ul className="wall" key={group}>
         {shown.map((i, n) => (
           <li key={i.key} className={i.wide ? "wide" : ""} style={{ "--n": n } as React.CSSProperties}>
-            <button type="button" onClick={() => { setDir(1); setAt(n); box.current?.showModal(); }}>
+            <button type="button" onClick={() => { setDir(1); setAt(n); setOpen(true); box.current?.showModal(); }}>
               <Picture item={i} />
               <span className="cap"><strong>{i.title}</strong><small>{i.group}</small></span>
               <Expand size={18} className="open-mark" aria-hidden />
@@ -63,10 +64,10 @@ export function GalleryPage() {
         ))}
       </ul>
 
-      <dialog ref={box} className="viewer" aria-label="Picture viewer" onClick={(e) => e.target === e.currentTarget && box.current?.close()}
+      <dialog ref={box} className="viewer" aria-label="Picture viewer" onClose={() => setOpen(false)} onClick={(e) => e.target === e.currentTarget && box.current?.close()}
         onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}>
         <figure onTouchStart={(e) => (touch.current = e.touches[0].clientX)} onTouchEnd={swipe}>
-          <div key={item.key} className={`view-pic ${dir > 0 ? "from-r" : "from-l"}`}><Picture item={item} big /></div>
+          {open && <div key={item.key} className={`view-pic ${dir > 0 ? "from-r" : "from-l"}`}><Picture item={item} big /></div>}
           <figcaption aria-live="polite">
             <span><strong>{item.title}</strong>{item.note}</span>
             {item.productId && <a className="btn border-sun bg-sun text-ink" href={href(`products/#${item.productId}`)}>See prices</a>}

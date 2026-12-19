@@ -64,6 +64,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Gallery tiles and viewer, and the Home price preview, use the 3D renders too. In the viewer the product turns by itself (larger frames, fetched only when opened). Only the About collage still uses the drawings in `ProductArt.tsx`.
 - 2026-12-19: Products page tiles, the set-up picture and the job list use the same 3D renders.
 - 2026-12-19: Home "What we print" cards show real 3D renders that turn with the mouse (with the scroll on touch screens). `src/Turn3D.tsx`, `public/products3d/`, source in `film/products.js`. No 3D library on the site. Phones show these cards full width now.
 - 2026-12-19: Removed the colour glow that followed the mouse and the spotlight on cards (owner asked). Card tilt, leaning buttons and click burst stay.

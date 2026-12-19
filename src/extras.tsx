@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ProductArt } from "./ProductArt";
+import { Turn3D } from "./Turn3D";
 import { PLACE } from "./site";
 import { href } from "./nav";
 import { QTYS, quote } from "./logic.js";
@@ -94,7 +94,7 @@ export function QuoteBuilder() {
           />
           <div className="proof">
             <i /><i /><i /><i />
-            <ProductArt key={id} product={product} />
+            <Turn3D key={id} product={product} />
             <div className="proof-row">
               <p>
                 <span className="text-sm font-bold uppercase tracking-widest text-muted">Your job</span><br />

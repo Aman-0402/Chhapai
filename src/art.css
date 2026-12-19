@@ -13,12 +13,12 @@
 .proof > i:nth-of-type(2) { top: 0.35rem; right: 0.35rem; border-width: 1px 1px 0 0; }
 .proof > i:nth-of-type(3) { bottom: 0.35rem; left: 0.35rem; border-width: 0 0 1px 1px; }
 .proof > i:nth-of-type(4) { bottom: 0.35rem; right: 0.35rem; border-width: 0 1px 1px 0; }
-.proof .art { border-radius: 0.25rem; }
+.proof .p3d { border-radius: 0.25rem; }
 .proof-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; }
 .proof-row p { line-height: 1.4; }
 .proof-row .stack { width: 6.5rem; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .proof .art svg { animation: proof-in 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
+  .proof .p3d { animation: proof-in 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
 }
 @keyframes proof-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
 

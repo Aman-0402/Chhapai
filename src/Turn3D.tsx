@@ -13,13 +13,14 @@ export const still3d = (id: string) => file(id);
  * A product rendered in 3D that turns: it follows the mouse across the card, or the scroll on touch screens.
  * The frames are one 5 x 5 sheet (made by film/products.js), fetched only when the card is used or near.
  * With reduced motion only the still picture shows.
+ * `sway` (the gallery viewer) turns it by itself, the mouse takes over while on it, and it uses the larger frames.
  */
-export function Turn3D({ product }: { product: Product }) {
+export function Turn3D({ product, sway = false }: { product: Product; sway?: boolean }) {
   const el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const box = el.current;
     if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const card = box.closest("li, button, .setup-about") ?? box;
+    const card = box.closest("li, button, .setup-about, .proof") ?? box;
     const sheet = box.querySelector<HTMLElement>(".p3d-sheet")!;
     let now = MIDDLE, goal = MIDDLE, raf = 0, asked = false, gone = false;
 
@@ -47,8 +48,44 @@ export function Turn3D({ product }: { product: Product }) {
         paint();
         box.classList.add("ready");
       };
-      img.src = file(`${product.id}-turn`);
+      img.src = file(`${product.id}-turn${sway ? "-big" : ""}`);
     };
+
+    if (sway) {
+      load();
+      let held = false, from = performance.now();
+      const loop = (t: number) => {
+        if (!held && box.classList.contains("ready")) {
+          now = MIDDLE + Math.sin((t - from) / 1100) * MIDDLE;
+          paint();
+        }
+        swaying = requestAnimationFrame(loop);
+      };
+      let swaying = requestAnimationFrame(loop);
+      const move = (e: PointerEvent) => {
+        if (e.pointerType !== "mouse") return;
+        held = true;
+        const r = box.getBoundingClientRect();
+        turnTo((e.clientX - r.left) / r.width);
+      };
+      const leave = () => {
+        if (!held) return;
+        held = false;
+        cancelAnimationFrame(raf);
+        raf = 0;
+        // carry on swaying from where the mouse left it
+        from = performance.now() - Math.asin(Math.max(-1, Math.min(1, now / MIDDLE - 1))) * 1100;
+      };
+      box.addEventListener("pointermove", move, { passive: true });
+      box.addEventListener("pointerleave", leave);
+      return () => {
+        gone = true;
+        cancelAnimationFrame(raf);
+        cancelAnimationFrame(swaying);
+        box.removeEventListener("pointermove", move);
+        box.removeEventListener("pointerleave", leave);
+      };
+    }
 
     if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
       const move = (e: Event) => {
@@ -86,12 +123,14 @@ export function Turn3D({ product }: { product: Product }) {
       near.disconnect();
       removeEventListener("scroll", scroll);
     };
-  }, [product.id]);
+  }, [product.id, sway]);
 
   return (
     <span ref={el} className="p3d" style={{ backgroundColor: product.colors[1] }} aria-hidden>
-      <img src={file(product.id)} alt="" width={800} height={427} loading="lazy" decoding="async" />
-      <span className="p3d-sheet" />
+      <span className="p3d-frame">
+        <img src={file(product.id)} alt="" width={800} height={427} loading="lazy" decoding="async" />
+        <span className="p3d-sheet" />
+      </span>
       <span className="p3d-hint"><Rotate3d size={16} /> 3D</span>
     </span>
   );
