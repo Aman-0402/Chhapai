@@ -17,10 +17,27 @@ const csp: Plugin = {
   }],
 };
 
+// Preload the page's hero photo so it does not wait for the script to run (it is drawn by React, so the browser
+// cannot find it in the HTML). Each page's photo matches the `image` given to its <Head> in src/App.tsx.
+const heroes: Record<string, string> = { home: "hero", products: "s2", about: "s3", gallery: "s6", contact: "s5" };
+const preload: Plugin = {
+  name: "preload",
+  apply: "build",
+  transformIndexHtml: {
+    order: "post",
+    handler(html) {
+      const pageName = /data-page="(\w+)"/.exec(html)?.[1] ?? "home";
+      const hero = heroes[pageName];
+      if (!hero) return [];
+      return [{ tag: "link", injectTo: "head" as const, attrs: { rel: "preload", as: "image", type: "image/webp", href: `/Chhapai/photos/${hero}.webp`, fetchpriority: "high" } }];
+    },
+  },
+};
+
 export default defineConfig(({ command }) => ({
   // GitHub Pages serves the site under /Chhapai/.
   base: command === "build" ? "/Chhapai/" : "/",
-  plugins: [react(), tailwindcss(), csp],
+  plugins: [react(), tailwindcss(), csp, preload],
   // One HTML file per page. All of them load the same script, which picks the page from data-page.
   build: {
     rollupOptions: {

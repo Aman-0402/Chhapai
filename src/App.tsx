@@ -28,7 +28,7 @@ function Card({ product, onAdd }: { product: Product; onAdd: (job: Job) => void 
       <div className="sheet relative aspect-[16/7]" style={tile(product.colors)} aria-hidden />
       <div className="grid gap-3 p-4 sm:p-5">
         <div>
-          <h3 className="font-display text-2xl font-bold leading-tight">{product.name}</h3>
+          <h2 className="font-display text-2xl font-bold leading-tight">{product.name}</h2>
           <p className="text-muted">{product.text}</p>
         </div>
         <JobForm product={product} action={(job) => <button type="button" className="btn btn-solid" onClick={() => onAdd(job)}>Add to my job list</button>} />

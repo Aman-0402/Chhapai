@@ -58,6 +58,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Accessibility and speed pass (first audit; live Lighthouse before: all pages 92 to 100 perf, 98 to 100 a11y, Gallery desktop CLS 0.09, About mobile LCP 3.4 s). Fixes: product names on the Products page are now `h2` (heading order: h1 then h3 skipped a level; axe now 0 violations on all five pages); each page's hero photo is preloaded at build time (`preload` plugin in `vite.config.ts`, map of page to photo; the photo is drawn by React so the browser could not find it in the HTML); gallery photos carry width and height so tiles have their space before loading (no footer shift); three big photos (`s3`, `s6`, `s8`) re-encoded to 1280 px wide, 354/407/395 KB down to 184/217/160 KB. No sideways scroll at 320 and 390.
 - 2026-12-18: added README.md (what the site is, live link, pages).
 - Built from the Rangrez demo's structure: five pages, price builder, job list to WhatsApp, flair effects, CC0 press photos.
 - Added a 3D hero on Home (`src/Hero3D.tsx`, three.js in its own lazy chunk): four ink-coloured sheets that fan out and a paper roll, leaning towards the pointer. Loads only on screens 760px and wider with WebGL2 and no reduced-motion setting (`src/wants3d.ts`); others keep the drifting colour dots.
@@ -68,4 +69,4 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - Real business name, phone number, address, prices and paper list from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones.
-- Accessibility audit, speed budget and uptime monitoring have not been done.
+- Speed budget script in CI (SafarSathi has `scripts/budget.mjs`) and uptime monitoring have not been done. Accessibility audit done (axe, 0 violations).

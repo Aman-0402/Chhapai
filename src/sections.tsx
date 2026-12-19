@@ -50,6 +50,9 @@ export function Band({ image, title, children }: { image: string; title: string;
   );
 }
 
+/** Photo heights (all are 1600 wide), so each tile has its space before the photo loads. */
+const SIZES: Record<string, number> = { hero: 1138, s1: 1143, s2: 1285, s3: 1411, s4: 1600, s5: 1205, s6: 1200, s7: 2133, s8: 1018 };
+
 /** Photo wall with a lightbox. Arrow keys move, Escape closes. Plain dialog, so focus is handled by the browser. */
 export function Gallery({ names }: { names: string[] }) {
   const box = useRef<HTMLDialogElement>(null);
@@ -61,7 +64,7 @@ export function Gallery({ names }: { names: string[] }) {
         {names.map((n, i) => (
           <li key={n} data-reveal>
             <button type="button" aria-label={`Open photo ${i + 1} of ${names.length}`} onClick={() => { setAt(i); box.current?.showModal(); }}>
-              <img src={photo(n)} alt="" loading="lazy" decoding="async" />
+              <img src={photo(n)} alt="" width={1600} height={SIZES[n] ?? 1200} loading="lazy" decoding="async" />
             </button>
           </li>
         ))}
