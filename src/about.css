@@ -1,0 +1,64 @@
+/* About page. */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.facts div { border-top: 4px solid #00a8e8; padding-top: 0.6rem; }
+.facts div:nth-child(2) { border-color: #e6007e; }
+.facts div:nth-child(3) { border-color: #ffd400; }
+.facts div:nth-child(4) { border-color: #1a1a2e; }
+.facts dt { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.facts dd { color: var(--color-muted); }
+
+.collage { position: relative; width: min(100%, 34rem); aspect-ratio: 1 / 0.82; justify-self: center; }
+.collage .art { position: absolute; width: 68%; border: 0.4rem solid #fff; border-radius: 0.6rem; box-shadow: 0 20px 36px -18px rgb(26 26 46 / 0.55); transition: rotate 0.35s ease, translate 0.35s ease; }
+.collage .art:nth-child(1) { left: 0; top: 0; rotate: -5deg; }
+.collage .art:nth-child(2) { right: 0; top: 27%; rotate: 4deg; }
+.collage .art:nth-child(3) { left: 8%; bottom: 0; rotate: -2deg; }
+.collage:hover .art { rotate: 0deg; }
+.collage:hover .art:nth-child(1) { translate: -2% -2%; }
+.collage:hover .art:nth-child(3) { translate: -2% 2%; }
+
+/* Five stages on a line: down the left on phones, across on wide screens. The line fills as you scroll. */
+.flow { position: relative; display: grid; gap: 2rem; margin-top: 2.5rem; }
+.flow::before, .flow::after { content: ""; position: absolute; left: 1.45rem; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--color-line); }
+.flow::after { background: linear-gradient(#00a8e8, #e6007e, #ffd400); transform-origin: top; }
+.flow li { position: relative; z-index: 1; display: grid; grid-template-columns: 3.2rem 1fr; column-gap: 1rem; align-content: start; }
+.flow-dot { grid-row: span 2; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border: 3px solid var(--color-magenta); border-radius: 50%; background: #fff; color: var(--color-magenta); }
+.flow h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
+.flow p { color: var(--color-muted); }
+@media (min-width: 64rem) {
+  .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
+  .flow::before, .flow::after { left: 0; right: 0; top: 1.5rem; bottom: auto; width: auto; height: 4px; }
+  .flow::after { background: linear-gradient(90deg, #00a8e8, #e6007e, #ffd400); transform-origin: left; }
+  .flow li { display: block; }
+  .flow h3 { margin-top: 1rem; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .flow { view-timeline: --flow block; }
+    .flow::after { animation: flow-down linear both; animation-timeline: --flow; animation-range: entry 30% cover 55%; }
+    @media (min-width: 64rem) { .flow::after { animation-name: flow-across; } }
+  }
+}
+@keyframes flow-down { from { transform: scaleY(0); } }
+@keyframes flow-across { from { transform: scaleX(0); } }
+
+/* Paper papers: each surface drawn in CSS. */
+.papers { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.papers li { display: grid; gap: 0.25rem; align-content: start; border: 1px solid var(--color-line); border-radius: 0.75rem; background: #fff; padding: 0.75rem; line-height: 1.35; }
+.papers li > span:last-child { color: var(--color-muted); font-size: 0.85rem; }
+.pchip { position: relative; display: block; overflow: hidden; height: 5rem; margin-bottom: 0.4rem; border-radius: 0.4rem; border: 1px solid rgb(26 26 46 / 0.12); }
+.pchip.matt { background: #f3efe6; }
+.pchip.gloss { background: linear-gradient(135deg, #e6007e, #ff5cb3); }
+.pchip.gloss::after { content: ""; position: absolute; inset: -40% auto -40% -40%; width: 35%; rotate: 25deg; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent); transition: translate 0.7s ease; }
+.papers li:hover .gloss::after { translate: 650% 0; }
+.pchip.grain { background: #ece4d2 radial-gradient(rgb(90 70 40 / 0.28) 18%, transparent 22%) 0 0 / 5px 5px; }
+.pchip.clear { background: repeating-conic-gradient(#e2e2ea 0 25%, #fff 0 50%) 0 0 / 1.2rem 1.2rem; }
+.pchip.clear::after { content: ""; position: absolute; inset: 20% 30%; border-radius: 50%; background: rgb(0 168 232 / 0.55); }
+
+/* File checklist. */
+.checks { max-width: 46rem; margin-inline: auto; border: 1px solid var(--color-line); border-radius: 1rem; background: #fff; padding: clamp(1.25rem, 3vw, 2.5rem); }
+.checks-bar { height: 0.6rem; margin-block: 1.25rem; overflow: hidden; border-radius: 99px; background: var(--color-line); }
+.checks-bar i { display: block; height: 100%; background: linear-gradient(90deg, #00a8e8, #e6007e); transform-origin: left; transition: scale 0.35s ease; }
+.checks ul { display: grid; gap: 0.25rem; margin-bottom: 1.25rem; }
+.checks label { display: flex; min-height: 2.75rem; cursor: pointer; align-items: center; gap: 0.9rem; }
+.checks input { width: 1.35rem; height: 1.35rem; flex: none; accent-color: var(--color-magenta); }
+.checks input:checked + span { color: var(--color-muted); text-decoration: line-through; }

@@ -2,12 +2,13 @@ import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { Check, MapPin, MessageCircle, Phone, Printer } from "lucide-react";
 import { jobFromParam, jobMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
-import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
+import { photo, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { QuoteBuilder, rupees, STATS, WORDS, type Job } from "./extras";
 
+import { AboutStory } from "./About";
 import { ProductsPage } from "./Products";
 import { PrintTable } from "./PrintTable";
 import { ProductArt } from "./ProductArt";
@@ -124,14 +125,9 @@ export default function App() {
         {page === "about" && (
           <>
             <Head title="About the shop" text="Clean prints, quick proofs." image="s3" />
-            <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
-              <div data-reveal>
-                <h2 className="title">Print that does the job</h2>
-                <p className="mt-4 text-lg text-muted">Chhapai is a digital print shop for pamphlets, brochures, stickers, visiting cards, posters, banners and everyday stationery. Small runs are welcome, so you can print 50 cards or 5,000 flyers. We check every file, send you a proof before printing and cut and fold the job so it is ready to hand out. If you do not have a design, we can make one.</p>
-              </div>
-              <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-lg" />
-            </section>
+            <AboutStory />
             <Faq items={[["What files can I send?", "PDF is best. We also take CDR, PSD, AI, PNG and JPG. High-resolution files print sharper."], ["Can you design it for me?", `Yes. Tick "Please design it for me" and the shop adds a flat design fee of ${rupees(PLACE.designFee)} per job.`], ["Will I see a proof first?", "Yes. The shop sends a proof on WhatsApp. Printing starts after you approve it."], ["How long does it take?", "Most small jobs are ready the same or next day. Large runs and banners take a little longer. The shop tells you when you send the job."], ["Do you deliver?", "Ask on WhatsApp. Local delivery can usually be arranged."], ["Is the price final?", "The price on this site is a guide. The shop confirms the final price after seeing your file."]]} />
+            <Band image="s2" title="Got something to print?"><a href={href("products/")}>See prices</a></Band>
           </>
         )}
 
