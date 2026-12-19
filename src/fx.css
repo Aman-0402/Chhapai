@@ -82,16 +82,7 @@ html.lenis { scroll-behavior: auto; }
 .band-actions a:hover { transform: translateY(-2px); }
 
 
-/* Flair: cursor glow, card spotlight, magnetic buttons, word band, count-up stats, floating shapes. */
-.cursor-glow { position: fixed; z-index: 55; left: 0; top: 0; width: 22rem; height: 22rem; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 0.4s ease;
-  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent), transparent 65%); mix-blend-mode: multiply; }
-@media (prefers-color-scheme: dark) { .cursor-glow { mix-blend-mode: screen; } }
-
-[data-tilt] { position: relative; }
-[data-tilt]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
-  background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%); }
-[data-tilt]:hover::after { opacity: 1; }
-
+/* Flair: magnetic buttons, word band, count-up stats, floating shapes. */
 [data-magnet] { transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 /* Shine that sweeps across solid buttons. */
