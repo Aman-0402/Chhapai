@@ -17,18 +17,18 @@ export function PrintTable() {
   };
   return (
     <div className="ptable" onPointerMove={lean} onPointerLeave={rest}>
-      <a className="piece flyer" href={href("products/#pamphlets")} aria-label="Pamphlets and flyers: see prices">
-        <span aria-hidden><b>Grand<br />opening</b><i />
-          <small>Your shop name<br />Main road, your city</small></span>
+      <a className="piece flyer" href={href("products/#pamphlets")} aria-label="Grand opening Your shop name Main road, your city. Pamphlets and flyers: see prices">
+        <span aria-hidden><b>Grand <br />opening</b><i />{" "}
+          <small>Your shop name <br />Main road, your city</small></span>
       </a>
-      <a className="piece banner" href={href("products/#posters")} aria-label="Posters and banners: see prices">
+      <a className="piece banner" href={href("products/#posters")} aria-label="Your banner here. Posters and banners: see prices">
         <span aria-hidden><b>Your banner here</b></span>
       </a>
-      <a className="piece vcard" href={href("products/#cards")} aria-label="Visiting cards: see prices">
-        <span aria-hidden><i className="cmyk"><i /><i /><i /><i /></i><b>Your Name</b><small>Your business<br />98XXX XXXXX</small></span>
+      <a className="piece vcard" href={href("products/#cards")} aria-label="Your Name Your business 98XXX XXXXX. Visiting cards: see prices">
+        <span aria-hidden><i className="cmyk"><i /><i /><i /><i /></i><b>Your Name</b>{" "}<small>Your business <br />98XXX XXXXX</small></span>
       </a>
-      <a className="piece sticker" href={href("products/#stickers")} aria-label="Stickers and labels: see prices">
-        <span aria-hidden><b>Made<br />fresh</b><small>your label</small></span>
+      <a className="piece sticker" href={href("products/#stickers")} aria-label="Made fresh your label. Stickers and labels: see prices">
+        <span aria-hidden><b>Made <br />fresh</b>{" "}<small>your label</small></span>
       </a>
       <span className="reg reg-a" aria-hidden />
       <span className="reg reg-b" aria-hidden />
