@@ -64,6 +64,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-21: Phone header. The row of page links that slid off the screen is gone. Below 768px one menu button opens a panel with every page, the opening hours, Call and WhatsApp (`src/PhoneMenu.tsx`, `src/menu.css`; page names, icons and hints are listed in `PhoneMenu.tsx`).
 - 2026-12-19: About collage uses the 3D renders. `ProductArt.tsx` (flat drawings) removed; `art.css` keeps the price preview, step and stat styles.
 - 2026-12-19: Gallery tiles and viewer, and the Home price preview, use the 3D renders too. In the viewer the product turns by itself (larger frames, fetched only when opened). Only the About collage still uses the drawings in `ProductArt.tsx`.
 - 2026-12-19: Products page tiles, the set-up picture and the job list use the same 3D renders.
