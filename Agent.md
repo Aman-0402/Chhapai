@@ -96,3 +96,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - Real business name, phone number, address, prices and paper list from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones.
 - Speed budget script in CI (SafarSathi has `scripts/budget.mjs`) and uptime monitoring have not been done. Accessibility audit done (axe, 0 violations).
+
+## Copyright header
+
+Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
